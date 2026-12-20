@@ -10,6 +10,65 @@ computer, and all text is added cleanly, so it's always sharp and spelled right.
 
 ---
 
+## Install
+
+### What you need
+
+| | needed for | get it |
+|---|---|---|
+| **Claude Code** | everything | [claude.com/claude-code](https://claude.com/claude-code) (or use `/zero-dollar-carousel` with OpenCode, see below) |
+| **Python 3.9+** | everything | [python.org](https://www.python.org/downloads/) (on Windows, tick "Add python.exe to PATH") |
+| **Git** | downloading the kit, and Git Bash on Windows | [git-scm.com](https://git-scm.com/downloads) |
+| **Node 22+** and **ffmpeg** | only the talking carousel (`/engaging-carousel`) | [nodejs.org](https://nodejs.org) · [ffmpeg.org](https://ffmpeg.org/download.html) (Windows: `winget install ffmpeg`, Mac: `brew install ffmpeg`) |
+
+Works on macOS and Windows. Leave about 4 GB free if you set up all the extras (the browser renderer,
+the voice model and the image tools); the basic kit needs much less.
+
+### 1. Get the kit
+
+```bash
+git clone https://github.com/gaurav0973/carausal-skill.git
+cd carausal-skill
+```
+
+No Git? On the GitHub page click **Code → Download ZIP**, unzip it, and open the folder.
+
+### 2. Open it in Claude Code
+
+Open Claude Code **in this folder** (the one with `README.md`). The skills live in `.claude/skills`, so
+Claude Code finds `/carousel-studio` and the others automatically. They only work from this folder.
+
+### 3. Let it set itself up
+
+Just type `/carousel-studio`: on the first run Claude checks your computer and installs what's missing
+(a few minutes, once). To do it yourself instead:
+
+```bash
+python3 carousel/scripts/doctor.py --fix      # on Windows: python carousel/scripts/doctor.py --fix
+```
+
+Run it until it prints **READY**.
+
+### 4. Optional extras
+
+- **Paid AI pictures:** copy `.env.example` to `.env` and paste the key of the one image AI you use
+  (see [Free or paid](#free-or-paid)). Skip this to stay free.
+- **Talking carousel:** run `bash .claude/skills/engaging-carousel/scripts/setup.sh` once, until it prints
+  "All set" (on Windows, run it in Git Bash). It installs the voice, sounds and video renderer.
+- **Seamless carousel:** run `bash .claude/skills/seamless-carousel/scripts/setup.sh` once.
+
+Claude also offers to run these when you first use those skills.
+
+### Updating
+
+```bash
+git pull
+```
+
+Your carousels, `profile.json` and `.env` are never touched by an update.
+
+---
+
 ## How to make a carousel
 
 1. Open Claude Code in this folder.
