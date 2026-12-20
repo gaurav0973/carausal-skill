@@ -1,0 +1,118 @@
+/* ==========================================================================
+   ENGAGING CAROUSEL — tokens (the Maurya Edit look by Gaurav Maurya, for a 1080x1350 4:5 slide)
+   Colours, type tiers, frame counts and finish of the Maurya Edit, with the sizes solved for a phone-width
+   4:5 frame that people read at arm's length, with the text inside the 3:4 grid crop
+   (>= 86px from the sides) and clear of Instagram's "1/5" counter (top right) and sound
+   icon (bottom right).
+   Copy assets/ into the carousel (build_kit.py does), never reference the skill folder.
+   ========================================================================== */
+
+@font-face { font-family: "ME Sans"; src: url("fonts/Inter-600.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "ME Sans"; src: url("fonts/Inter-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "ME Sans"; src: url("fonts/Inter-900.woff2") format("woff2"); font-weight: 900; font-display: block; }
+@font-face { font-family: "ME Serif"; src: url("fonts/PlayfairDisplay-Italic-Var-latin.woff2") format("woff2"); font-style: italic; font-weight: 400 900; font-display: block; }
+@font-face { font-family: "ME Serif"; src: url("fonts/PlayfairDisplay-Italic-Var-latinext.woff2") format("woff2"); font-style: italic; font-weight: 400 900; font-display: block; unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "ME Grotesk"; src: url("fonts/Arimo-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "ME Didone"; src: url("fonts/BodoniModa-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "ME Mono"; src: url("fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+
+:root {
+  /* ---- colour (the Maurya Edit, measured) ------------------------------------ */
+  --me-white:   #FFFFFF;
+  --me-black:   #060607;
+  --me-paper:   #F1F0EC;
+  --me-paper-edge: #B9B8B4;
+  --me-ink:     #121214;
+  --me-red:     #F2030A;
+  --me-marker:  #FFE04A;
+  --me-teal:    #0E5560;
+  --me-amber:   #D9822B;
+  --me-chrome: linear-gradient(180deg, #FBFDFF 0%, #DCE6EF 38%, #8EA6BC 52%, #4F6479 62%, #C9D6E2 80%, #F5F8FB 100%);
+
+  /* ---- type ------------------------------------------------------------- */
+  --me-sans:   "ME Sans", system-ui, sans-serif;
+  --me-serif:  "ME Serif", Georgia, serif;
+  --me-didone: "ME Didone", "Didot", serif;
+  --me-mono:   "ME Mono", ui-monospace, monospace;
+  --me-grotesk: "ME Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  /* the Maurya Edit's 62px caption sits on a 1920-wide frame. A carousel is 1080 wide on the same
+     phone, so the caption is set a little LARGER relative to the frame (58/1080 vs 62/1920):
+     people watch carousels muted first, the caption is the hook. */
+  --me-cap-size:    58px;
+  --me-cap-y:       50%;
+  --me-cap-gap:     0.36em;
+  --me-key-size:    124px;
+  --me-title-size:  118px;
+  --me-shock-size:  168px;
+  --me-mega-size:   340px;
+  --me-tag-size:    28px;
+
+  /* ---- motion (frames at 30fps) ----------------------------------------- */
+  --me-f:            0.0333s;
+  --me-tile-frames:  10;
+  --me-pop-step:     0.08s;
+  --me-invert-frames: 2;
+  --me-glitch-frames: 4;
+  --me-focus-frames: 12;
+  --me-strobe-step:  0.08s;
+  --me-blur-in:      0.2s;
+  --me-push:         1.06;
+
+  /* ---- finish ----------------------------------------------------------- */
+  --me-grid-line: rgba(255,255,255,0.30);
+  --me-vignette-edge: 0.70;
+  --me-cap-shadow: 0 0 2px rgba(0,0,0,.40), 0 2px 10px rgba(0,0,0,.60), 0 0 26px rgba(0,0,0,.40);
+  --me-cap-bloom:  0 0 8px rgba(255,255,255,.22);
+
+  /* ---- carousel chrome (new: a slide is swiped, not played) ------------- */
+  --ec-safe-x: 86px;          /* 3:4 profile-grid crop trims ~34px per side; keep text 86px in */
+  --ec-ig-top: 120px;         /* Instagram's "1/5" pill sits top right */
+  --ec-ig-bottom: 120px;      /* the sound / tag icons sit bottom left and right */
+}
+
+/* ---- frame ------------------------------------------------------------ */
+.me-frame { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--me-black); container-type: size; }
+.me-layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; overflow: hidden; }
+.me-fill  { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; object-fit: cover; display: block; }
+.me-black { background: var(--me-black); }
+.me-paper { background: radial-gradient(ellipse 80% 72% at 50% 50%, var(--me-paper) 0%, var(--me-paper) 45%, var(--me-paper-edge) 100%); }
+
+/* ---- captions: small white words, one at a time, in fixed slots ---------- */
+.me-cap { position: absolute; left: var(--ec-safe-x); width: calc(1080px - 2 * var(--ec-safe-x)); top: calc(var(--me-cap-y) - 0.6 * var(--me-cap-size)); display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--me-cap-gap); row-gap: 0.05em; font: 600 var(--me-cap-size)/1.2 var(--me-sans); color: var(--me-white); letter-spacing: -0.01em; text-shadow: var(--me-cap-shadow), var(--me-cap-bloom); text-align: center; }
+.me-cap.on-paper { color: var(--me-ink); text-shadow: none; }
+.me-cap .w { display: inline-block; opacity: 0; white-space: nowrap; }
+
+/* ---- the three display tiers --------------------------------------------- */
+.me-key   { font: 700 var(--me-key-size)/0.95 var(--me-grotesk); color: var(--me-white); letter-spacing: -0.035em; text-shadow: 0 6px 40px rgba(0,0,0,.45); white-space: nowrap; }
+.me-title { font: italic 700 var(--me-title-size)/1 var(--me-serif); letter-spacing: -0.01em; white-space: nowrap; background: var(--me-chrome); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 0.08em; }
+.me-title-wrap { filter: drop-shadow(0 4px 2px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(0,0,0,.35)); }
+.me-shock { font: 700 var(--me-shock-size)/0.9 var(--me-didone); color: var(--me-red); text-transform: uppercase; letter-spacing: -0.01em; white-space: nowrap; }
+.me-mega  { font: 900 var(--me-mega-size)/0.8 var(--me-sans); color: var(--me-red); text-transform: uppercase; letter-spacing: -0.045em; white-space: nowrap; }
+.me-tag   { font: 700 var(--me-tag-size)/1 var(--me-sans); color: var(--me-white); text-shadow: var(--me-cap-shadow); }
+
+/* ---- finish overlays ----------------------------------------------------- */
+.me-grid { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(33.333% - 1px), var(--me-grid-line) calc(33.333% - 1px), var(--me-grid-line) calc(33.333% + 1px), transparent calc(33.333% + 1px)),
+    linear-gradient(90deg, transparent calc(66.667% - 1px), var(--me-grid-line) calc(66.667% - 1px), var(--me-grid-line) calc(66.667% + 1px), transparent calc(66.667% + 1px)),
+    linear-gradient(180deg, transparent calc(33.333% - 1px), var(--me-grid-line) calc(33.333% - 1px), var(--me-grid-line) calc(33.333% + 1px), transparent calc(33.333% + 1px)),
+    linear-gradient(180deg, transparent calc(66.667% - 1px), var(--me-grid-line) calc(66.667% - 1px), var(--me-grid-line) calc(66.667% + 1px), transparent calc(66.667% + 1px)); }
+.me-vignette { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; pointer-events: none; background: radial-gradient(ellipse 78% 70% at 50% 50%, rgba(0,0,0,0) 52%, rgba(0,0,0,.46) 100%); }
+
+/* ---- rebuilt UI: terminal ------------------------------------------------ */
+.me-term { position: absolute; font: 400 30px/1.5 var(--me-mono); color: #E8EAED; white-space: pre; }
+.me-term .dim { color: #7C8591; } .me-term .key { color: #9CC7FF; } .me-term .str { color: #B5E3A1; } .me-term .err { color: #FF6B6B; }
+.me-term.wrap { white-space: pre-wrap; }
+.me-cursor { display: inline-block; width: 0.6em; height: 1.05em; vertical-align: -0.15em; background: var(--me-white); }
+.me-mark { position: absolute; background: var(--me-marker); mix-blend-mode: multiply; transform-origin: 0 50%; }
+.me-mark.on-dark { mix-blend-mode: screen; background: rgba(255, 210, 60, .38); }
+
+/* ---- carousel chrome ----------------------------------------------------- */
+.ec-swipe { position: absolute; left: 0; width: 1080px; bottom: 150px; display: flex; justify-content: center; align-items: center; gap: 18px;
+  font: 700 30px/1 var(--me-sans); letter-spacing: 0.32em; text-transform: uppercase; color: var(--me-white); text-shadow: var(--me-cap-shadow); }
+.ec-swipe .bar { width: 120px; height: 3px; background: var(--me-white); box-shadow: 0 2px 10px rgba(0,0,0,.5); transform-origin: 0 50%; }
+.ec-swipe .chev { width: 22px; height: 22px; border-top: 4px solid var(--me-white); border-right: 4px solid var(--me-white); transform: rotate(45deg); margin-left: -14px; }
+.ec-sound { position: absolute; left: var(--ec-safe-x); top: 96px; display: flex; align-items: center; gap: 14px; padding: 12px 20px 12px 16px; border-radius: 999px;
+  background: rgba(6,6,7,.55); font: 700 24px/1 var(--me-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--me-white); }
+.ec-count { font: 700 var(--me-shock-size)/0.9 var(--me-didone); color: var(--me-red); font-variant-numeric: tabular-nums; white-space: nowrap; }

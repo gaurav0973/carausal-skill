@@ -1,0 +1,61 @@
+{
+ "title": "The first airplane came from a bike shop",
+ "prompt": "/engaging-carousel the Wright brothers were bicycle mechanics",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "slide_dur": 10.0,
+ "lead": 0.1,
+ "gap": 0.22,
+ "sfx_kit": "open",
+ "sfx_profile": "clicks",
+ "pronounce": {},
+ "facts": {
+  "shop_1892": "Dec 1892 the brothers opened a repair and sales shop, the Wright Cycle Exchange, later the Wright Cycle Company, in Dayton, Ohio (en.wikipedia.org/wiki/Wright_brothers; en.wikipedia.org/wiki/Wright_Cycle_Company)",
+  "no_diplomas": "'Both brothers attended high school, but did not receive diplomas.' (en.wikipedia.org/wiki/Wright_brothers)",
+  "self_funded": "'The Wrights used the profits from the Wright Cycle Company to finance their aviation experiments.' (en.wikipedia.org/wiki/Wright_Cycle_Company); neither wealthy nor government-funded",
+  "glider_1901": "the 1901 glider 'produced only about one-third the lift calculated' (en.wikipedia.org/wiki/Wright_brothers)",
+  "wind_tunnel": "a 6-foot wind tunnel built in their shop, Oct-Dec 1901, about 200 model wings tested (en.wikipedia.org/wiki/Wright_brothers)",
+  "first_flight": "17 Dec 1903, Orville, 120 feet in 12 seconds (en.wikipedia.org/wiki/Wright_brothers)",
+  "wilbur_59": "same day, fourth flight: Wilbur, 852 feet in 59 seconds (en.wikipedia.org/wiki/Wright_brothers)",
+  "left_out": "'the published lift data was wrong' left out: Lilienthal's data were fairly accurate; only the Smeaton coefficient was off"
+ },
+ "music": {
+  "file": "audio/music.wav",
+  "source": "the creator's own track (not included: bring a track you own the rights to)",
+  "below_voice_lu": 5.0,
+  "windows": {
+   "01": 1.26,
+   "02": 69.9,
+   "03": 55.8,
+   "04": 63.3,
+   "05": 49.8
+  }
+ },
+ "slides": [
+  {
+   "id": "01",
+   "beat": "hook",
+   "say": "The first airplane was built by two bicycle mechanics. No diplomas. No investors. Just a shop in Ohio."
+  },
+  {
+   "id": "02",
+   "beat": "origin",
+   "say": "In eighteen ninety-two, Wilbur and Orville Wright opened a bicycle shop in Dayton. Its profits paid for flight."
+  },
+  {
+   "id": "03",
+   "beat": "struggle / turn",
+   "say": "Their nineteen oh one glider lifted a third of what the math promised. So they built a wind tunnel."
+  },
+  {
+   "id": "04",
+   "beat": "breakthrough",
+   "say": "December seventeenth, nineteen oh three. Orville flew for twelve seconds. One hundred and twenty feet."
+  },
+  {
+   "id": "05",
+   "beat": "payoff + CTA",
+   "say": "That same day, Wilbur flew fifty-nine seconds. All from a bicycle shop. Follow for more origin stories."
+  }
+ ]
+}
