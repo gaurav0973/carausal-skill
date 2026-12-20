@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- NOTES APP, 1080x1350. Spec: carousel/knowledge/style-social.md -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden}
+.a{position:absolute}
+.t{overflow-wrap:break-word;white-space:pre-line}
+#stage{background:#fdfcf7;color:#1c1c1e;font-family:Inter}
+.bar{top:56px;font:400 36px Inter;color:#d69a00}
+.date{left:0;width:1080px;top:150px;text-align:center;font:400 26px Inter;color:#9a9a9f}
+.h{font:800 76px/1.12 Inter;letter-spacing:-.02em}
+.s{font:400 42px/1.5 Inter;margin-top:30px}
+.li{font:400 42px/1.4 Inter;margin-top:30px;padding-left:80px;position:relative}
+.li:before{content:'';position:absolute;left:4px;top:.18em;width:.95em;height:.95em;border:3px solid #c7c7cc;border-radius:50%}
+mark{background:#ffe58a;padding:0 .12em}
+</style></head><body><div id="stage"></div>
+<script>
+window.__ready = false;
+(() => {
+const S = __SLIDE_JSON__, P = __PLAN_JSON__, A = __ASSETS__;
+const stage = document.getElementById('stage');
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const add = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); const n = t.content.firstChild; stage.appendChild(n); return n; };
+const items = S.items || [];
+const list = (cls) => items.map((x, i) => `<div class="${cls}" data-n="${i + 1}">${esc(x)}</div>`).join('');
+const n2 = String(S.index).padStart(2, '0'), total = P.total, last = S.index === total;
+/* shrink every [data-fit] box until its content fits its height and width */
+function fit(){
+  document.querySelectorAll('[data-fit]').forEach(box => {
+    const els = [box, ...box.querySelectorAll('*')];
+    const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
+    let k = 1;
+    while ((box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) && k > .45) {
+      k -= .03; els.forEach((e, i) => e.style.fontSize = base[i] * k + 'px');
+    }
+  });
+}
+add(`<div class="a bar" style="left:60px">‹ Notes</div>`);
+add(`<div class="a bar" style="right:60px">${S.index} of ${total}</div>`);
+add(`<div class="a date">${esc(S.kicker || P.topic || '')}</div>`);
+const head = esc(S.headline).replace(esc(S.hero_word || '\u0000'), m => `<mark>${m}</mark>`);
+add(`<div class="a" data-fit style="left:70px;top:230px;width:940px;height:1000px"><div class="t h">${head}</div>${S.subtitle ? `<div class="t s">${esc(S.subtitle)}</div>` : ''}${list('t li')}</div>`);
+add(`<div class="a" style="left:70px;top:1270px;font:600 28px Inter;color:#9a9a9f">${esc(P.handle)}</div>`);
+
+document.fonts.ready.then(() => { fit(); window.__ready = true; });
+})();
+</script></body></html>

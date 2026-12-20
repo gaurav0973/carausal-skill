@@ -1,0 +1,261 @@
+{
+  "_about": "The style library. Each entry is one style sheet the user can pick. template/theme go into plan.json; sheet is the ONE reference image for the paid path; free_images says where $0 imagery comes from; paid_style is appended to every image_prompt on the paid path. own_layouts are the designs for the user's OWN photos.",
+  "styles": [
+    {
+      "id": "midnight",
+      "name": "Midnight Bioluminescent",
+      "template": "template.html",
+      "theme": "midnight",
+      "sheet": "assets/styles/midnight.jpg",
+      "example": "assets/styles/examples/midnight.jpg",
+      "spec": "knowledge/glass-and-brand.md",
+      "look": "Void-black meadow lit from inside by a teal glow; every card, chart and caption is frosted glass; thin serif headline with one word in a glass capsule.",
+      "best_for": [
+        "tech",
+        "AI",
+        "finance",
+        "data-heavy explainers",
+        "premium brands"
+      ],
+      "free_images": "painted locally in code (carousel_localbg.py) \u2014 no photos needed",
+      "paid_style": "Midnight bioluminescent nocturnal macro photograph of a wild meadow. Pure void-black field; the ONLY light is a soft teal bioluminescent glow emitted from INSIDE the scene, low in the frame. Silhouette flora with thin teal rim light. Deep shadow, heavy grain, shallow depth of field. Keep the TOP HALF unbroken black. No text, no letters, no logos, no UI."
+    },
+    {
+      "id": "archival",
+      "name": "Archival Swiss Poster",
+      "template": "template-archival.html",
+      "theme": "archival",
+      "sheet": "assets/styles/archival.jpg",
+      "example": "assets/styles/examples/archival.jpg",
+      "spec": "SKILL.md#archival-specifics",
+      "look": "Bone paper, a brick-red block and one hard seam; one huge lowercase word clipped at both edges crossing into a sun-bleached photograph; metadata bands top and bottom.",
+      "best_for": [
+        "history",
+        "architecture",
+        "design",
+        "sport",
+        "editorial/news"
+      ],
+      "free_images": "one freely-licensed Wikimedia photo per slide (fetch_photos.py), credited",
+      "paid_style": "Sun-bleached archival documentary photograph, warm faded sepia, low saturation, contrasty, visible film grain, printed-poster feel. Photograph only, no text, no letters, no logos, no borders."
+    },
+    {
+      "id": "chalk",
+      "name": "Chalk-on-Ground Editorial",
+      "template": "template-chalk.html",
+      "theme": "chalk",
+      "sheet": "assets/styles/chalk.jpg",
+      "example": "assets/styles/examples/chalk.jpg",
+      "spec": "knowledge/style-chalk.md",
+      "look": "Overhead lawn photo with hand-drawn chalk capitals lying on the grass, one yellow-outline accent word, heavy vignette, 'FROM A Creator FOR A Creator' footer lockup.",
+      "best_for": [
+        "creators",
+        "coaches",
+        "sport",
+        "outdoors",
+        "motivation",
+        "landscaping"
+      ],
+      "free_images": "top-down lawn photos from Wikimedia (search by grass species), credited",
+      "paid_style": "Overhead top-down photograph of a lush green lawn in late sun, grass texture filling the frame, soft dappled light, darkening sharply toward the edges. Photograph only, no text, no letters, no logos."
+    },
+    {
+      "id": "papercut",
+      "name": "Papercut Collage",
+      "template": "template-papercut.html",
+      "theme": "midnight",
+      "sheet": "assets/styles/papercut.jpg",
+      "example": "assets/styles/examples/papercut.jpg",
+      "spec": "knowledge/style-papercut.md",
+      "look": "Pinterest-style scrapbook: crumpled and grid paper, torn scraps, tape, clips, speech bubbles, stars and black-and-white photo cutouts with white borders.",
+      "best_for": [
+        "AI",
+        "tech explainers",
+        "education",
+        "creators",
+        "small business"
+      ],
+      "free_images": "paper and props drawn in code; photo cutouts from your own or freely-licensed pictures",
+      "paid_style": "Paper cut-out scrapbook collage, torn paper textures, black-and-white vintage cutouts with white borders. No text, no letters, no logos."
+    },
+    {
+      "id": "scrapbook",
+      "name": "Scrapbook Diary",
+      "template": "template-scrapbook.html",
+      "theme": "midnight",
+      "sheet": "assets/styles/scrapbook.jpg",
+      "example": "assets/styles/examples/scrapbook.jpg",
+      "spec": "knowledge/style-scrapbook.md",
+      "look": "Creator-diary scrapbook: cream and grid paper or your own photos, heavy lowercase headlines mixed with marker handwriting, pink stars and hand-drawn doodles, taped prints and an open notebook.",
+      "best_for": [
+        "creators",
+        "coaches",
+        "AI tips",
+        "lifestyle",
+        "small business"
+      ],
+      "free_images": "your own photos or the picture library in assets/scrapbook/library; doodles drawn in code",
+      "paid_style": "Candid film-style lifestyle photograph or plain textured paper, warm muted tones, soft grain. No text, no letters, no logos, no UI."
+    },
+    {
+      "id": "halftone",
+      "name": "Halftone Cutout",
+      "template": "template-halftone.html",
+      "theme": "midnight",
+      "sheet": "assets/styles/halftone.jpg",
+      "example": "assets/styles/examples/halftone.jpg",
+      "spec": "knowledge/style-halftone.md",
+      "look": "Zine collage: dotted black-and-white cutouts with white borders, newspaper scraps, neon yellow and pink grounds, tall condensed headlines on black and white strips.",
+      "best_for": [
+        "AI",
+        "tech explainers",
+        "media",
+        "marketing",
+        "creators"
+      ],
+      "free_images": "cutouts from the library in assets/papercut/library, or new ones from the source you pick",
+      "paid_style": "Halftone black-and-white paper cutouts, torn newsprint, flat neon background. No text, no letters, no logos."
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial Magazine",
+      "template": "template-editorial.html",
+      "theme": "midnight",
+      "sheet": "assets/styles/editorial.jpg",
+      "example": "assets/styles/examples/editorial.jpg",
+      "spec": "knowledge/style-social.md",
+      "look": "Cream paper, big serif headline, italic standfirst, ruled masthead and folio, one photo per slide if wanted.",
+      "best_for": [
+        "brand stories",
+        "opinion",
+        "fashion",
+        "culture",
+        "premium brands"
+      ],
+      "free_images": "optional photo (assets.photo)",
+      "paid_style": "Natural candid photograph, soft light, calm composition. No text, no letters, no logos, no UI."
+    },
+    {
+      "id": "story",
+      "name": "Story Path",
+      "template": "template-story.html",
+      "theme": "midnight",
+      "sheet": "assets/styles/story.jpg",
+      "example": "assets/styles/examples/story.jpg",
+      "spec": "knowledge/style-social.md",
+      "look": "Deep navy or a shaded photo, numbered parts, one gold path that runs across the whole set and fills as you swipe.",
+      "best_for": [
+        "founder stories",
+        "journeys",
+        "case studies",
+        "lessons"
+      ],
+      "free_images": "optional photo (assets.photo)",
+      "paid_style": "Natural candid photograph, soft light, calm composition. No text, no letters, no logos, no UI."
+    },
+    {
+      "id": "notes",
+      "name": "Notes App",
+      "template": "template-notes.html",
+      "theme": "midnight",
+      "sheet": "assets/styles/notes.jpg",
+      "example": "assets/styles/examples/notes.jpg",
+      "spec": "knowledge/style-social.md",
+      "look": "Looks like a phone note: yellow back button, date line, bold title, checklist circles, one highlighted word.",
+      "best_for": [
+        "tips",
+        "checklists",
+        "creators",
+        "education"
+      ],
+      "free_images": "none needed",
+      "paid_style": "Natural candid photograph, soft light, calm composition. No text, no letters, no logos, no UI."
+    },
+    {
+      "id": "microblog",
+      "name": "Microblog",
+      "template": "template-microblog.html",
+      "theme": "midnight",
+      "sheet": "assets/styles/microblog.jpg",
+      "example": "assets/styles/examples/microblog.jpg",
+      "spec": "knowledge/style-social.md",
+      "look": "One text post per slide on a white card with name, handle and avatar.",
+      "best_for": [
+        "opinions",
+        "threads",
+        "tech",
+        "personal brands"
+      ],
+      "free_images": "none needed; optional assets.avatar and assets.photo",
+      "paid_style": "Natural candid photograph, soft light, calm composition. No text, no letters, no logos, no UI."
+    },
+    {
+      "id": "photodump",
+      "name": "Photo Dump",
+      "template": "template-photodump.html",
+      "theme": "midnight",
+      "sheet": "assets/styles/photodump.jpg",
+      "example": "assets/styles/examples/photodump.jpg",
+      "spec": "knowledge/style-social.md",
+      "look": "Your own photos, full-bleed or as two or three tilted prints, with a handwritten caption.",
+      "best_for": [
+        "travel",
+        "events",
+        "recaps",
+        "behind the scenes"
+      ],
+      "free_images": "your own photos (assets.p1, p2, p3)",
+      "paid_style": "Natural candid photograph, soft light, calm composition. No text, no letters, no logos, no UI."
+    },
+    {
+      "id": "bold",
+      "name": "Bold Colours and Big Numbers",
+      "template": "template-bold.html",
+      "theme": "midnight",
+      "sheet": "assets/styles/bold.jpg",
+      "example": "assets/styles/examples/bold.jpg",
+      "spec": "knowledge/style-social.md",
+      "look": "A different loud solid colour on each slide, a huge number and a heavy uppercase headline.",
+      "best_for": [
+        "listicles",
+        "how-tos",
+        "stats",
+        "marketing"
+      ],
+      "free_images": "none needed",
+      "paid_style": "Natural candid photograph, soft light, calm composition. No text, no letters, no logos, no UI."
+    }
+  ],
+  "own_layouts": [
+    {
+      "id": "orbit",
+      "name": "Behind-the-subject + orbit text",
+      "preview": "assets/own-images/previews/orbit.jpg",
+      "photo": "one person/object centred, head in the upper-middle"
+    },
+    {
+      "id": "punch",
+      "name": "Caps + script punch",
+      "preview": "assets/own-images/previews/punch.jpg",
+      "photo": "subject low in frame, calm top 40%"
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial serif",
+      "preview": "assets/own-images/previews/editorial.jpg",
+      "photo": "subject to one side, calm wall/space on the other; great with no person (a roof, a room)"
+    },
+    {
+      "id": "scatter",
+      "name": "Scattered serif",
+      "preview": "assets/own-images/previews/scatter.jpg",
+      "photo": "subject centred with open space both sides, or open sky"
+    },
+    {
+      "id": "cascade",
+      "name": "Cascading serif",
+      "preview": "assets/own-images/previews/cascade.jpg",
+      "photo": "subject in motion or looking across the frame, clear diagonal"
+    }
+  ]
+}

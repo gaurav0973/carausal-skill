@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- MICROBLOG (text post card), 1080x1350. Spec: carousel/knowledge/style-social.md -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden}
+.a{position:absolute}
+.t{overflow-wrap:break-word;white-space:pre-line}
+#stage{background:#e9edf1;color:#0f1419;font-family:Inter;display:flex;align-items:center;justify-content:center}
+.card{width:960px;max-height:1190px;background:#fff;border-radius:36px;padding:64px;box-shadow:0 20px 60px rgba(15,20,25,.08);display:flex;flex-direction:column;overflow:hidden}
+.who{display:flex;gap:24px;align-items:center;flex:none}
+.av{width:104px;height:104px;border-radius:50%;object-fit:cover;background:#1d6fe0;color:#fff;display:grid;place-items:center;font:800 46px Inter}
+.nm{font:800 36px Inter}.hd{font:400 30px Inter;color:#5b6773}
+.body{margin-top:40px;max-height:840px;overflow:hidden}
+.h{font:600 58px/1.32 Inter;letter-spacing:-.01em}
+.s{font:400 44px/1.45 Inter;margin-top:34px}
+.ph{width:100%;height:380px;object-fit:cover;border-radius:24px;margin-top:36px;flex:none}
+.foot{margin-top:40px;padding-top:30px;border-top:2px solid #e6e9ec;display:flex;justify-content:space-between;font:400 28px Inter;color:#5b6773;flex:none}
+</style></head><body><div id="stage"></div>
+<script>
+window.__ready = false;
+(() => {
+const S = __SLIDE_JSON__, P = __PLAN_JSON__, A = __ASSETS__;
+const stage = document.getElementById('stage');
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const add = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); const n = t.content.firstChild; stage.appendChild(n); return n; };
+const items = S.items || [];
+const list = (cls) => items.map((x, i) => `<div class="${cls}" data-n="${i + 1}">${esc(x)}</div>`).join('');
+const n2 = String(S.index).padStart(2, '0'), total = P.total, last = S.index === total;
+/* shrink every [data-fit] box until its content fits its height and width */
+function fit(){
+  document.querySelectorAll('[data-fit]').forEach(box => {
+    const els = [box, ...box.querySelectorAll('*')];
+    const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
+    let k = 1;
+    while ((box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) && k > .45) {
+      k -= .03; els.forEach((e, i) => e.style.fontSize = base[i] * k + 'px');
+    }
+  });
+}
+const name = P.display_name || String(P.handle || '').replace('@', '');
+const av = A.avatar ? `<img class="av" src="${A.avatar}">` : `<div class="av">${esc(name.charAt(0).toUpperCase())}</div>`;
+add(`<div class="card"><div class="who">${av}<div><div class="nm">${esc(name)}</div><div class="hd">${esc(P.handle)}</div></div></div><div class="body" data-fit style="${A.photo ? 'max-height:470px' : ''}"><div class="t h">${esc(S.headline)}</div>${S.subtitle ? `<div class="t s">${esc(S.subtitle)}</div>` : ''}</div>${A.photo ? `<img class="ph" src="${A.photo}">` : ''}<div class="foot"><span>${S.index}/${total}</span><span>${last ? 'Save this post' : 'Swipe for more →'}</span></div></div>`);
+
+document.fonts.ready.then(() => { fit(); window.__ready = true; });
+})();
+</script></body></html>

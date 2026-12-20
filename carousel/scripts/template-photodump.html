@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- PHOTO DUMP, 1080x1350. Spec: carousel/knowledge/style-social.md -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden}
+.a{position:absolute}
+.t{overflow-wrap:break-word;white-space:pre-line}
+#stage{background:#1a1917;color:#fff;font-family:Inter}
+.p{background:#fff;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.p img{display:block;width:100%;height:100%;object-fit:cover}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{background:#fff;color:#161412;font:700 66px/1.12 Caveat;padding:18px 34px;transform:rotate(-2deg);max-width:900px;max-height:250px;overflow:hidden}
+.h{font:600 25px Inter;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+</style></head><body><div id="stage"></div>
+<script>
+window.__ready = false;
+(() => {
+const S = __SLIDE_JSON__, P = __PLAN_JSON__, A = __ASSETS__;
+const stage = document.getElementById('stage');
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const add = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); const n = t.content.firstChild; stage.appendChild(n); return n; };
+const items = S.items || [];
+const list = (cls) => items.map((x, i) => `<div class="${cls}" data-n="${i + 1}">${esc(x)}</div>`).join('');
+const n2 = String(S.index).padStart(2, '0'), total = P.total, last = S.index === total;
+/* shrink every [data-fit] box until its content fits its height and width */
+function fit(){
+  document.querySelectorAll('[data-fit]').forEach(box => {
+    const els = [box, ...box.querySelectorAll('*')];
+    const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
+    let k = 1;
+    while ((box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) && k > .45) {
+      k -= .03; els.forEach((e, i) => e.style.fontSize = base[i] * k + 'px');
+    }
+  });
+}
+const ph = [A.p1, A.p2, A.p3].filter(Boolean);
+if (!ph.length) add(`<div class="a" style="left:80px;top:600px;font:600 40px Inter">Add photos: assets.p1 (p2, p3)</div>`);
+const card = (src, x, y, w, h, r) => add(`<div class="a p" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg)"><img src="${src}"></div>`);
+if (ph.length === 1) add(`<img class="full" src="${ph[0]}">`);
+if (ph.length === 2) { card(ph[0], 60, 70, 700, 690, -3); card(ph[1], 320, 610, 700, 640, 3); }
+if (ph.length === 3) { card(ph[0], 50, 60, 640, 600, -4); card(ph[1], 470, 420, 560, 520, 4); card(ph[2], 90, 790, 620, 480, -2); }
+if (S.headline) add(`<div class="a t cap" data-fit style="left:70px;bottom:110px">${esc(S.headline)}</div>`);
+add(`<div class="a h" style="left:70px;bottom:40px">${esc(P.handle)}</div>`);
+add(`<div class="a h" style="right:70px;bottom:40px">${S.index}/${total}</div>`);
+
+document.fonts.ready.then(() => { fit(); window.__ready = true; });
+})();
+</script></body></html>

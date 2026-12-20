@@ -1,0 +1,231 @@
+{
+ "paper-01": {
+  "category": "paper",
+  "file": "img/paper-01.jpg",
+  "pin": "https://in.pinterest.com/pin/1013661828640775499/",
+  "size": [
+   675,
+   1200
+  ],
+  "sha1": "aab627d914f771f60532a5c58c41e9c43500fb60",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "warm cream cotton paper",
+  "tags": "paper",
+  "note": ""
+ },
+ "paper-02": {
+  "category": "paper",
+  "file": "img/paper-02.jpg",
+  "pin": "https://in.pinterest.com/pin/1136033074785895586/",
+  "size": [
+   675,
+   1200
+  ],
+  "sha1": "30f22cd03f2ecaea6d850de18deb8f8dca2208df",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "aged cream paper",
+  "tags": "paper",
+  "note": ""
+ },
+ "grid-01": {
+  "category": "grid",
+  "file": "img/grid-01.jpg",
+  "pin": "https://in.pinterest.com/pin/1146588386390890177/",
+  "size": [
+   675,
+   1200
+  ],
+  "sha1": "ce82389b2f3477b746e0ce268e645a3e74538395",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "fine beige grid paper, ivory",
+  "tags": "grid",
+  "note": ""
+ },
+ "grid-02": {
+  "category": "grid",
+  "file": "img/grid-02.jpg",
+  "pin": "https://in.pinterest.com/pin/710724384969071831/",
+  "size": [
+   736,
+   1041
+  ],
+  "sha1": "55e0e0f74010e1af290ee285871d13f3553f9621",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "peach graph paper",
+  "tags": "grid",
+  "note": ""
+ },
+ "notebook-01": {
+  "category": "notebook",
+  "file": "img/notebook-01.jpg",
+  "pin": "https://in.pinterest.com/pin/661958845209430277/",
+  "size": [
+   600,
+   600
+  ],
+  "sha1": "ed56bbaac04ce07fd10af597b2202e60ce3f5761",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "open lined notebook on white",
+  "tags": "notebook",
+  "note": "",
+  "cut": "cut/notebook-01.png"
+ },
+ "tape-01": {
+  "category": "tape",
+  "file": "img/tape-01.jpg",
+  "pin": "https://in.pinterest.com/pin/594967800794982442/",
+  "size": [
+   500,
+   280
+  ],
+  "sha1": "6e9286cf36bab5f81a97c9c1daf79f792ff5469d",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "green gingham washi tape",
+  "tags": "tape",
+  "note": "",
+  "cut": "cut/tape-01.png"
+ },
+ "tape-02": {
+  "category": "tape",
+  "file": "img/tape-02.jpg",
+  "pin": "https://in.pinterest.com/pin/781374604096641237/",
+  "size": [
+   736,
+   736
+  ],
+  "sha1": "3e6358495c245ba9c9bab04e36ec65cc0b9b322a",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "torn kraft masking tape",
+  "tags": "tape",
+  "note": "",
+  "cut": "cut/tape-02.png"
+ },
+ "tape-03": {
+  "category": "tape",
+  "file": "img/tape-03.jpg",
+  "pin": "https://in.pinterest.com/pin/342906959149593731/",
+  "size": [
+   734,
+   340
+  ],
+  "sha1": "177696d474a060b39ba3c55ff10b05358db41e10",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "pink hearts washi tape",
+  "tags": "tape",
+  "note": "",
+  "cut": "cut/tape-03.png"
+ },
+ "photo-cafe-01": {
+  "category": "photo",
+  "file": "img/photo-cafe-01.jpg",
+  "pin": "https://in.pinterest.com/pin/979955200192204520/",
+  "size": [
+   736,
+   981
+  ],
+  "sha1": "ebe56cbf62f05a607ae177b9c33a94a5c13dad23",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "laptop and latte in a warm cafe",
+  "tags": "photo",
+  "note": ""
+ },
+ "photo-cafe-02": {
+  "category": "photo",
+  "file": "img/photo-cafe-02.jpg",
+  "pin": "https://in.pinterest.com/pin/478718635414920480/",
+  "size": [
+   736,
+   981
+  ],
+  "sha1": "4bd542e1b119cab1a1ab42db42f92ade066dc422",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "laptop and coffee by night window",
+  "tags": "photo",
+  "note": ""
+ },
+ "photo-view-01": {
+  "category": "photo",
+  "file": "img/photo-view-01.jpg",
+  "pin": "https://in.pinterest.com/pin/1134907174864895007/",
+  "size": [
+   736,
+   1308
+  ],
+  "sha1": "584cf511bff0744340efa92e9a6b2791fd57daad",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "mountain lake, blue sky",
+  "tags": "photo",
+  "note": ""
+ },
+ "photo-view-02": {
+  "category": "photo",
+  "file": "img/photo-view-02.jpg",
+  "pin": "https://in.pinterest.com/pin/358388082866148578/",
+  "size": [
+   736,
+   1313
+  ],
+  "sha1": "aee4852ba053cd3ebd42306317aef7cb8f816e28",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "lake framed by tree branches",
+  "tags": "photo",
+  "note": ""
+ },
+ "photo-view-03": {
+  "category": "photo",
+  "file": "img/photo-view-03.jpg",
+  "pin": "https://in.pinterest.com/pin/851250767086015173/",
+  "size": [
+   679,
+   1200
+  ],
+  "sha1": "7193bf24155013f9ccea38d3a7054150b5abe4be",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "sparkling lake, film tones",
+  "tags": "photo",
+  "note": ""
+ },
+ "photo-grass-01": {
+  "category": "photo",
+  "file": "img/photo-grass-01.jpg",
+  "pin": "https://in.pinterest.com/pin/844706473890669655/",
+  "size": [
+   736,
+   1308
+  ],
+  "sha1": "0ad2e5cb49d0868685fd7e040162a0ab1a7adece",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "green sneakers on long grass",
+  "tags": "photo",
+  "note": ""
+ },
+ "photo-grass-02": {
+  "category": "photo",
+  "file": "img/photo-grass-02.jpg",
+  "pin": "https://in.pinterest.com/pin/605241637446039787/",
+  "size": [
+   637,
+   1097
+  ],
+  "sha1": "73beded84f992bac6bf34292fbcd9e0ff84bda34",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "sneakers and bags on flowery grass",
+  "tags": "photo",
+  "note": ""
+ }
+}

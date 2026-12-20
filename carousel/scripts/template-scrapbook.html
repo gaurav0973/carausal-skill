@@ -1,0 +1,197 @@
+<!doctype html>
+<!--
+  SCRAPBOOK DIARY, 1080x1350. Spec: carousel/knowledge/style-scrapbook.md
+  Heavy lowercase sans + marker handwriting + hand-drawn doodles on paper or your own photos.
+  Pictures come in by name through "assets" (plan or slide): photo, paper, notebook, tape1, tape2.
+  Per slide "layout": cover | collage | pain | versus | step | home | notebook | cta
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Instrument+Serif&family=Inter+Tight:wght@600;800;900&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{--butter:#fbf1c7;--pink:#ff6db3;--blush:#ffd3dc;--maroon:#6e1216;--ink:#171412;--brown:#3b2b29;--paper:#f4efe4}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1350px;overflow:hidden}
+  .stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'Inter Tight',sans-serif}
+  .abs{position:absolute}
+  .full{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover}
+  .big{font-weight:900;letter-spacing:-.045em;line-height:.93;white-space:nowrap}
+  .hand{font-family:'Gochi Hand',cursive;line-height:1.12;letter-spacing:.01em}
+  .serif{font-family:'Instrument Serif',serif;line-height:1.22}
+  .script{font-family:'Pinyon Script',cursive;line-height:1}
+  .c{text-align:center;left:0;width:1080px}
+  .soft{text-shadow:0 3px 18px rgba(0,0,0,.45)}
+  .shadow{filter:drop-shadow(4px 10px 12px rgba(30,20,10,.32))}
+  .print{background:#fffdf8;padding:16px 16px 54px}
+  .print img{display:block;width:100%;height:100%;object-fit:cover}
+  .foot{position:absolute;left:56px;right:56px;bottom:34px;display:flex;justify-content:space-between;font:600 25px 'Inter Tight';letter-spacing:.01em;z-index:9}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script>
+(() => {
+const S = __SLIDE_JSON__, P = __PLAN_JSON__, A = __ASSETS__;
+const stage = document.getElementById('stage');
+const add = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); const n = t.content.firstChild; stage.appendChild(n); return n; };
+let seed = (S.index || 1) * 131;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+/* text block; big lines shrink to fit maxW */
+function text(cls, str, x, y, size, color, extra='', maxW){
+  const n = add(`<div class="abs ${cls}" style="left:${x}px;top:${y}px;font-size:${size}px;color:${color};${extra}">${str}</div>`);
+  if (maxW){ let s = size; while (n.scrollWidth > maxW && s > 30){ s -= 3; n.style.fontSize = s + 'px'; } }
+  return n;
+}
+const mid = (cls, str, y, size, color, extra='') => text(cls+' c', str, 0, y, size, color, extra, 1080);
+const img = (src, x, y, w, extra='') => src && add(`<img class="abs" src="${src}" style="left:${x}px;top:${y}px;width:${w}px;${extra}">`);
+const print = (src, x, y, w, h, rot) => src && add(`<div class="abs print shadow" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)"><img src="${src}"></div>`);
+const tape = (which, x, y, w, rot) => img(A[which], x, y, w, `transform:rotate(${rot}deg);opacity:.93;z-index:5`);
+
+/* doodles, all drawn in code */
+const svg = (x, y, w, h, body, extra='') => add(`<svg class="abs" style="left:${x}px;top:${y}px;overflow:visible;z-index:4;${extra}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`);
+const STAR = 'M50 4 L62 36 L97 38 L69 59 L80 94 L50 73 L20 93 L31 59 L4 37 L39 36 Z';
+const star = (x, y, s, c, fill=true, rot=0) => svg(x, y, s, s, `<g transform="scale(${s/100})"><path d="${STAR}" fill="${fill?c:'none'}" stroke="${c}" stroke-width="${fill?9:7}"/></g>`, `transform:rotate(${rot}deg)`);
+const wave = (x, y, w, c) => { let d = 'M0 10'; for (let i = 0; i < w; i += 40) d += ` q10 -12 20 0 t20 0`; svg(x, y, w, 20, `<path d="${d}" stroke="${c}" stroke-width="5"/>`); };
+const arcs = (x, y, c, rot) => svg(x, y, 260, 200, [0,34,68].map(o => `<path d="M${o} 0 C ${o+20} 90, ${110+o/2} ${150-o/2}, 260 ${190-o}" stroke="${c}" stroke-width="6"/>`).join(''), `transform:rotate(${rot}deg)`);
+const arrow = (x1, y1, x2, y2, c, bend=60) => {
+  const mx = (x1+x2)/2 + bend, my = (y1+y2)/2 - bend/2, a = Math.atan2(y2-my, x2-mx);
+  const h = d => `${x2 - 24*Math.cos(a+d)} ${y2 - 24*Math.sin(a+d)}`;
+  svg(0, 0, 1080, 1350, `<path d="M${x1} ${y1} Q ${mx} ${my} ${x2} ${y2} M${h(.5)} L${x2} ${y2} L${h(-.5)}" stroke="${c}" stroke-width="5"/>`);
+};
+const scribble = (x, y, w, h, c) => svg(x, y, w, h, `<path d="M${w*.5} 4 C ${w*.95} -2, ${w+6} ${h*.7}, ${w*.62} ${h*.94} C ${w*.2} ${h*1.08}, -8 ${h*.6}, ${w*.08} ${h*.3} C ${w*.2} 2, ${w*.55} 0, ${w*.72} ${h*.08}" stroke="${c}" stroke-width="4"/>`);
+
+/* backgrounds */
+const photoBg = (dim) => {
+  if (A.photo) add(`<img class="full" src="${A.photo}" style="filter:saturate(.9) contrast(.96);object-position:${S.focus||'50% 50%'}">`);
+  add(`<div class="full" style="background:linear-gradient(rgba(20,14,10,${dim+.08}),rgba(20,14,10,${dim}) 45%,rgba(20,14,10,${dim+.14}))"></div>`);
+};
+const paperBg = () => { if (A.paper) add(`<img class="full" src="${A.paper}">`); };
+const brownBg = () => add(`<svg class="full" width="1080" height="1350"><rect width="1080" height="1350" fill="#3b2b29"/><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="${S.index}"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .86  0 0 0 .2 0"/></filter><rect width="1080" height="1350" filter="url(#g)"/></svg>`);
+const cornerStars = () => [[46,1150,52],[108,1196,34],[62,1238,26],[150,1246,40]].forEach(s => star(s[0], s[1], s[2], '#c9a64e', true, rnd()*40));
+const T = S.title || [];
+
+const L = {
+  /* photo cover: hand line, two huge lines, hand line */
+  cover(){
+    photoBg(.22);
+    star(92, 250, 62, 'var(--pink)', true, -12);
+    mid('hand soft', T[0]||'', 262, 62, 'var(--butter)');
+    mid('big soft', T[1]||'', 345, 180, 'var(--butter)');
+    mid('big soft', T[2]||'', 512, 180, S.accent === 2 ? 'var(--pink)' : 'var(--butter)');
+    mid('hand soft', T[3]||'', 710, 62, 'var(--butter)');
+    wave(330, 800, 420, '#fbf1c7'); star(890, 700, 76, 'var(--pink)', true, 14);
+    arcs(-10, -6, '#fbf1c7', 0); arcs(880, 920, '#fbf1c7', 180);
+    mid('hand soft', S.subtitle||'', 1100, 44, '#fff');
+  },
+  /* paper collage cover: tilted heavy words + dashed photo cut-out in the corner */
+  collage(){
+    paperBg();
+    if (A.photo){
+      const shape = 'M560 910 C 660 850, 700 910, 790 865 C 900 805, 960 855, 1090 815 L 1090 1360 L 470 1360 C 440 1250, 520 1190, 500 1080 C 485 990, 500 945, 560 910 Z';
+      svg(0, 0, 1080, 1350, `<clipPath id="k"><path d="${shape}"/></clipPath><image href="${A.photo}" x="440" y="790" width="660" height="570" preserveAspectRatio="xMidYMid slice" clip-path="url(#k)"/><path d="${shape}" stroke="#171412" stroke-width="5" stroke-dasharray="16 16" transform="translate(-12,-10)"/>`);
+    }
+    text('big', T[0]||'', 130, 130, 150, 'var(--ink)', 'transform:rotate(-7deg)', 760);
+    text('big', T[1]||'', 85, 265, 150, 'var(--ink)', 'transform:rotate(-7deg)', 820);
+    text('hand', T[2]||'vs', 440, 430, 90, 'var(--ink)', 'transform:rotate(6deg)');
+    text('big', T[3]||'', 420, 520, 150, 'var(--maroon)', 'transform:rotate(6deg)', 560);
+    text('big', T[4]||'', 230, 655, 150, 'var(--maroon)', 'transform:rotate(6deg)', 700);
+    star(52, 175, 70, 'var(--pink)', true, -15); star(930, 440, 74, 'var(--pink)', true, 18);
+    cornerStars();
+    text('hand', S.subtitle||'', 100, 990, 46, 'var(--ink)', 'width:300px;transform:rotate(-4deg)');
+    arrow(150, 1130, 430, 1150, '#171412', 20);
+  },
+  /* darkened photo + handwriting with one giant accent line */
+  pain(){
+    photoBg(.45);
+    text('hand soft', T[0]||'', 100, 150, 70, '#fff', 'width:760px');
+    mid('hand soft', S.shout||'', 400, 170, 'var(--blush)', 'white-space:nowrap');
+    text('hand soft', T[1]||'', 250, 700, 64, '#fff', 'width:730px;text-align:right');
+    mid('hand soft', S.note||'', 1000, 56, 'var(--butter)');
+    star(880, 180, 62, 'var(--pink)', true, 12); wave(340, 1095, 400, '#fbf1c7');
+  },
+  /* two columns split by a hand-drawn line */
+  versus(){
+    paperBg();
+    mid('big', S.heading||'', 120, 76, 'var(--maroon)');
+    svg(0, 0, 1080, 1350, `<path d="M541 270 C 533 500, 548 700, 538 900 S 546 1090, 540 1150" stroke="#a7786a" stroke-width="9" opacity=".8"/>`);
+    [[S.old, 40, '#171412'], [S.new, 560, 'var(--maroon)']].forEach(([col, x, c], i) => {
+      if (!col) return;
+      text('big', i ? 'new' : 'old', x, 290, 82, c, 'width:480px;text-align:center');
+      text('hand', col.claim, x+20, 420, 52, 'var(--ink)', 'width:440px;text-align:center');
+      arrow(x+240, 605, x+240, 690, '#171412', 1);
+      const box = text('serif', col.points.map(p => `<div style="margin-bottom:28px">${p}</div>`).join(''), x+40, 730, 46, 'var(--ink)', 'width:400px;text-align:center');
+      text('hand', col.result, x+20, Math.max(1020, 760 + box.offsetHeight), 48, c, 'width:440px;text-align:center');
+    });
+    cornerStars();
+  },
+  /* grid paper tutorial: script step number, bold title, serif list, taped photo */
+  step(){
+    paperBg();
+    text('script', S.step||'', 100, 95, 128, 'var(--maroon)');
+    text('big', T[0]||'', 104, 250, 68, 'var(--maroon)', '', 880);
+    text('serif', S.intro||'', 108, 370, 46, 'var(--ink)', 'width:860px');
+    text('serif', (S.bullets||[]).map(b => `<div style="margin-bottom:20px">&bull;&nbsp; ${b}</div>`).join(''), 130, 470, 50, 'var(--ink)', 'width:860px');
+    print(A.photo, 590, 820, 370, 400, 4); tape('tape1', 660, 785, 220, -6);
+    text('hand', S.note||'', 90, 920, 52, 'var(--ink)', 'width:400px;transform:rotate(-5deg)');
+    arrow(330, 1080, 560, 1100, '#171412', -10);
+    star(900, 110, 66, '#c0504a', false, 10); star(975, 190, 38, '#c0504a', false, -8);
+  },
+  /* brown paper: numbered system with a picture and handwritten callouts */
+  home(){
+    brownBg();
+    mid('hand', S.num||'', 90, 58, '#fff');
+    mid('big', T[0]||'', 180, 90, 'var(--blush)');
+    mid('big', T[1]||'', 272, 90, 'var(--blush)');
+    print(A.photo, 330, 450, 420, 620, -1.5); tape('tape2', 430, 405, 220, 3);
+    const c = S.callouts || [];
+    [[45,500,0],[775,455,1],[40,890,2],[790,900,3]].forEach(([x,y,i]) => {
+      if (!c[i]) return;
+      const n = text('hand', c[i], x+20, y+22, 44, '#fff', 'width:210px;text-align:center');
+      scribble(x, y, 250, n.offsetHeight+44, '#fff');
+    });
+    arrow(245, 640, 320, 700, '#fff', 30); arrow(850, 600, 775, 660, '#fff', -20);
+    arrow(215, 885, 320, 830, '#fff', -30); arrow(880, 890, 780, 830, '#fff', 30);
+    mid('hand', S.note||'', 1140, 50, 'var(--butter)');
+  },
+  /* open notebook on a darkened view: picture on the left page, words on the right */
+  notebook(){
+    photoBg(.3);
+    mid('hand soft', S.num||'', 100, 56, 'var(--butter)');
+    mid('big soft', T[0]||'', 175, 108, 'var(--butter)');
+    const n = img(A.notebook, 30, 370, 1020, 'filter:drop-shadow(0 18px 24px rgba(0,0,0,.4)) sepia(.12)');
+    const draw = () => {
+      const h = n ? n.offsetHeight : 660;
+      print(A.inset, 108, 370 + h*.13, 374, h*.70, -1);
+      text('serif', S.body||'', 578, 370 + h*.13, 43, 'var(--ink)', 'width:392px;text-align:center');
+      text('hand', S.note||'', 578, 370 + h*.66, 46, 'var(--maroon)', 'width:392px;text-align:center');
+      mid('hand soft', S.foot||'', 370 + h + 60, 50, '#fff');
+    };
+    return n ? n.decode().then(draw) : draw();
+  },
+  /* call to action: save it + one comment keyword */
+  cta(){
+    paperBg();
+    mid('hand', T[0]||'', 170, 68, 'var(--ink)');
+    mid('big', T[1]||'', 265, 170, 'var(--maroon)');
+    mid('big', T[2]||'', 420, 170, 'var(--ink)');
+    print(A.photo, 310, 660, 460, 380, -3); tape('tape3', 420, 625, 240, 4);
+    mid('serif', S.body||'', 1085, 46, 'var(--ink)', 'padding:0 110px');
+    if (S.keyword) mid('big', `comment &ldquo;<span style="color:#d83b86">${S.keyword}</span>&rdquo;`, 1190, 56, 'var(--ink)');
+    star(130, 300, 72, 'var(--pink)', true, -14); star(880, 560, 80, 'var(--pink)', true, 12);
+    cornerStars();
+  }
+};
+
+window.__ready = false;
+const F = ["40px 'Gochi Hand'", "40px 'Instrument Serif'", "900 80px 'Inter Tight'", "600 24px 'Inter Tight'", "90px 'Pinyon Script'"];
+Promise.all(F.map(f => document.fonts.load(f))).then(() => L[S.layout]()).then(() => {
+  const light = ['cover','pain','home','notebook'].includes(S.layout);
+  add(`<div class="foot" style="color:${light?'#fff':'#171412'}"><span>${P.handle||''}</span><span style="${S.layout==='collage'?'color:#fff':''}">${S.layout==='collage'||S.index < P.total ? 'swipe &rarr;' : 'save this'}</span></div>`);
+  return Promise.all([...stage.querySelectorAll('img')].map(i => i.decode().catch(()=>{})));
+}).then(() => { window.__ready = true; });
+})();
+</script>
+</body>
+</html>

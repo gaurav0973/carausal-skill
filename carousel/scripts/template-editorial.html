@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- EDITORIAL MAGAZINE, 1080x1350. Spec: carousel/knowledge/style-social.md -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,800;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden}
+.a{position:absolute}
+.t{overflow-wrap:break-word;white-space:pre-line}
+#stage{background:#f3efe7;color:#1d1a16;font-family:Inter}
+.rule{left:80px;width:920px;height:2px;background:#1d1a16}
+.meta{font:600 22px Inter;letter-spacing:.22em;text-transform:uppercase}
+.h{font:800 112px/1.02 'Playfair Display';letter-spacing:-.02em}
+.s{font:italic 500 40px/1.35 'Playfair Display';color:#8a3b24;margin-top:26px}
+.b{font:400 29px/1.6 Inter;margin-top:28px}
+.ph{left:80px;top:150px;width:920px;height:610px;object-fit:cover}
+</style></head><body><div id="stage"></div>
+<script>
+window.__ready = false;
+(() => {
+const S = __SLIDE_JSON__, P = __PLAN_JSON__, A = __ASSETS__;
+const stage = document.getElementById('stage');
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const add = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); const n = t.content.firstChild; stage.appendChild(n); return n; };
+const items = S.items || [];
+const list = (cls) => items.map((x, i) => `<div class="${cls}" data-n="${i + 1}">${esc(x)}</div>`).join('');
+const n2 = String(S.index).padStart(2, '0'), total = P.total, last = S.index === total;
+/* shrink every [data-fit] box until its content fits its height and width */
+function fit(){
+  document.querySelectorAll('[data-fit]').forEach(box => {
+    const els = [box, ...box.querySelectorAll('*')];
+    const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
+    let k = 1;
+    while ((box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) && k > .45) {
+      k -= .03; els.forEach((e, i) => e.style.fontSize = base[i] * k + 'px');
+    }
+  });
+}
+add(`<div class="a meta" style="left:80px;top:72px">${esc(S.kicker || P.brand_label || 'The Edit')}</div>`);
+add(`<div class="a meta" style="right:80px;top:72px">No. ${n2}</div>`);
+add(`<div class="a rule" style="top:118px"></div>`);
+if (A.photo) add(`<img class="a ph" src="${A.photo}">`);
+const top = A.photo ? 800 : 190;
+add(`<div class="a" data-fit style="left:80px;top:${top}px;width:920px;height:${1210 - top}px"><div class="t h">${esc(S.headline)}</div>${S.subtitle ? `<div class="t s">${esc(S.subtitle)}</div>` : ''}${S.caption ? `<div class="t b">${esc(S.caption)}</div>` : ''}</div>`);
+add(`<div class="a rule" style="top:1236px"></div>`);
+add(`<div class="a meta" style="left:80px;top:1262px">${esc(P.handle)}</div>`);
+add(`<div class="a meta" style="right:80px;top:1262px">${last ? 'Fin.' : 'Swipe'}</div>`);
+
+document.fonts.ready.then(() => { fit(); window.__ready = true; });
+})();
+</script></body></html>

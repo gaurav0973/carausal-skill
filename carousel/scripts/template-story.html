@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- STORY PATH, 1080x1350. Spec: carousel/knowledge/style-social.md -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden}
+.a{position:absolute}
+.t{overflow-wrap:break-word;white-space:pre-line}
+#stage{background:#10263a;color:#fdf6e9;font-family:Inter}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{inset:0;background:linear-gradient(rgba(8,18,30,.65),rgba(8,18,30,.35) 45%,rgba(8,18,30,.88))}
+.k{font:600 27px Inter;letter-spacing:.2em;text-transform:uppercase;color:#ffc45c}
+.h{font:900 104px/1.05 Fraunces;margin-top:22px}
+.s{font:400 38px/1.5 Inter;margin-top:30px;opacity:.92}
+.dot{width:26px;height:26px;border-radius:50%;border:4px solid #ffc45c;top:1160px}
+.on{background:#ffc45c}
+</style></head><body><div id="stage"></div>
+<script>
+window.__ready = false;
+(() => {
+const S = __SLIDE_JSON__, P = __PLAN_JSON__, A = __ASSETS__;
+const stage = document.getElementById('stage');
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const add = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); const n = t.content.firstChild; stage.appendChild(n); return n; };
+const items = S.items || [];
+const list = (cls) => items.map((x, i) => `<div class="${cls}" data-n="${i + 1}">${esc(x)}</div>`).join('');
+const n2 = String(S.index).padStart(2, '0'), total = P.total, last = S.index === total;
+/* shrink every [data-fit] box until its content fits its height and width */
+function fit(){
+  document.querySelectorAll('[data-fit]').forEach(box => {
+    const els = [box, ...box.querySelectorAll('*')];
+    const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
+    let k = 1;
+    while ((box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) && k > .45) {
+      k -= .03; els.forEach((e, i) => e.style.fontSize = base[i] * k + 'px');
+    }
+  });
+}
+if (A.photo) { add(`<img class="ph" src="${A.photo}">`); add(`<div class="a shade"></div>`); }
+add(`<div class="a" data-fit style="left:90px;top:150px;width:900px;height:940px"><div class="t k">${esc(S.kicker || 'Part ' + S.index)}</div><div class="t h">${esc(S.headline)}</div>${S.subtitle ? `<div class="t s">${esc(S.subtitle)}</div>` : ''}</div>`);
+/* one path runs across the whole set: the line enters and leaves each slide at the same height */
+const x = i => 90 + (900 * (i - 1)) / Math.max(total - 1, 1);
+add(`<div class="a" style="left:${S.index === 1 ? 90 : 0}px;width:${last ? (S.index === 1 ? 900 : 990) : (S.index === 1 ? 990 : 1080)}px;top:1171px;height:4px;background:#ffc45c"></div>`);
+for (let i = 1; i <= total; i++) add(`<div class="a dot ${i <= S.index ? 'on' : ''}" style="left:${x(i) - 13}px"></div>`);
+add(`<div class="a" style="left:90px;top:1240px;font:600 27px Inter">${esc(P.handle)}</div>`);
+add(`<div class="a" style="right:90px;top:1240px;font:600 27px Inter;color:#ffc45c">${last ? 'the end' : 'keep reading →'}</div>`);
+
+document.fonts.ready.then(() => { fit(); window.__ready = true; });
+})();
+</script></body></html>

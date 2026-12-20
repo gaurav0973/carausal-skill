@@ -1,0 +1,613 @@
+{
+ "people-01": {
+  "category": "people",
+  "file": "img/people-01.jpg",
+  "pin": "https://in.pinterest.com/pin/817051557444070370/",
+  "size": [
+   411,
+   1000
+  ],
+  "sha1": "4ab4f2cdde94b3e567584fd124374c5cb8654e34",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "1950s man and woman peeking in from the side, colour illustration",
+  "tags": "surprised curious hook couple",
+  "note": "single cutout"
+ },
+ "people-02": {
+  "category": "people",
+  "file": "img/people-02.jpg",
+  "pin": "https://in.pinterest.com/pin/442689838394975988/",
+  "size": [
+   580,
+   1061
+  ],
+  "sha1": "dd60f9d6ab3f35a7b145183b0f2b59c6ff93a471",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "two children from behind, one pointing up, black and white",
+  "tags": "wonder look discover",
+  "note": "single cutout",
+  "cut": "cut/people-02.png"
+ },
+ "people-03": {
+  "category": "people",
+  "file": "img/people-03.jpg",
+  "pin": "https://in.pinterest.com/pin/700169073343757556/",
+  "size": [
+   652,
+   769
+  ],
+  "sha1": "2f583c748a73b20d0858f98000b76b7b7a7a5c3c",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "moustached man with round white glasses making OK gesture, black and white",
+  "tags": "expert approve ok smart",
+  "note": "single cutout; gap inside the OK gesture stays white",
+  "cut": "cut/people-03.png"
+ },
+ "people-04": {
+  "category": "people",
+  "file": "img/people-04.jpg",
+  "pin": "https://in.pinterest.com/pin/1131740581405622191/",
+  "size": [
+   736,
+   1308
+  ],
+  "sha1": "f5dad3ab2bd7b169da390ffaad915d31f345f1de",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "sheet of standing and sitting people, vintage and modern",
+  "tags": "crowd users audience",
+  "note": "multi-item sheet: crop before use"
+ },
+ "people-05": {
+  "category": "people",
+  "file": "img/people-05.jpg",
+  "pin": "https://in.pinterest.com/pin/990932724243788396/",
+  "size": [
+   734,
+   391
+  ],
+  "sha1": "9dd6fb919a74304692067fbfdeca9680919336d9",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "painted group in 18th century dress dancing with a rope",
+  "tags": "group painting classical",
+  "note": "single cutout"
+ },
+ "people-06": {
+  "category": "people",
+  "file": "img/people-06.jpg",
+  "pin": "https://in.pinterest.com/pin/418412621659874361/",
+  "size": [
+   448,
+   829
+  ],
+  "sha1": "d447b0145a5285767c2bcbbffd31073c58e45af3",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "sepia painted figure in long gown, one arm raised",
+  "tags": "statue dancer classical",
+  "note": "single cutout"
+ },
+ "people-07": {
+  "category": "people",
+  "file": "img/people-07.jpg",
+  "pin": "https://in.pinterest.com/pin/357825132920726002/",
+  "size": [
+   736,
+   1308
+  ],
+  "sha1": "e02d02c70e0361993661065f8d4fcc6e5edca2f6",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "man in suit leaning sideways to peek, black and white",
+  "tags": "peek curious lean",
+  "note": "single cutout"
+ },
+ "people-08": {
+  "category": "people",
+  "file": "img/people-08.jpg",
+  "pin": "https://in.pinterest.com/pin/969188782451594447/",
+  "size": [
+   736,
+   1571
+  ],
+  "sha1": "efa61cf8ea33cacf2b697f4c7e544ed030ed62f6",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "sepia Edwardian couple reading together",
+  "tags": "read learn couple",
+  "note": "single cutout"
+ },
+ "hands-01": {
+  "category": "hands",
+  "file": "img/hands-01.jpg",
+  "pin": "https://in.pinterest.com/pin/695032155041957395/",
+  "size": [
+   736,
+   736
+  ],
+  "sha1": "c21165aa431f2a3bc53a9817f6f3d607e37d2789",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "hand pointing down, halftone black and white, white border",
+  "tags": "point down swipe arrow",
+  "note": "single cutout",
+  "cut": "cut/hands-01.png"
+ },
+ "hands-02": {
+  "category": "hands",
+  "file": "img/hands-02.jpg",
+  "pin": "https://in.pinterest.com/pin/808677676877690316/",
+  "size": [
+   736,
+   736
+  ],
+  "sha1": "fce4d7a02ca231390598c9d0f83bfff7eedbd0a0",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "thumbs down, halftone, white border",
+  "tags": "no wrong error",
+  "note": "single cutout"
+ },
+ "hands-03": {
+  "category": "hands",
+  "file": "img/hands-03.jpg",
+  "pin": "https://in.pinterest.com/pin/1019924646875877968/",
+  "size": [
+   736,
+   736
+  ],
+  "sha1": "1c22a19e3198039d84b75c7544520040a11ce5ce",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "hand holding megaphone, halftone, yellow sound lines",
+  "tags": "announce loud follow",
+  "note": "single cutout",
+  "cut": "cut/hands-03.png"
+ },
+ "hands-04": {
+  "category": "hands",
+  "file": "img/hands-04.jpg",
+  "pin": "https://in.pinterest.com/pin/346214290109450859/",
+  "size": [
+   696,
+   505
+  ],
+  "sha1": "ff2373ae407c1511b5265a47582c6d802ea59f18",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "pink hands pointing to centre on neon yellow",
+  "tags": "attention focus point",
+  "note": "single cutout",
+  "cut": "cut/hands-04.png"
+ },
+ "hands-05": {
+  "category": "hands",
+  "file": "img/hands-05.jpg",
+  "pin": "https://in.pinterest.com/pin/1009087860274215638/",
+  "size": [
+   735,
+   496
+  ],
+  "sha1": "ccfebedba1548043eee570df2ed7dcf0eb0a6347",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "arm and hand pointing right, grey",
+  "tags": "point next swipe",
+  "note": "single cutout",
+  "cut": "cut/hands-05.png"
+ },
+ "hands-06": {
+  "category": "hands",
+  "file": "img/hands-06.jpg",
+  "pin": "https://in.pinterest.com/pin/945263409314814160/",
+  "size": [
+   675,
+   1200
+  ],
+  "sha1": "9400868510eca79fe876048ca693b86a1612eb1f",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "sheet: pointing hand, thumbs down, megaphone, brain, two women, arrows, question mark",
+  "tags": "brain ai question thinking",
+  "note": "multi-item sheet: crop before use"
+ },
+ "hands-07": {
+  "category": "hands",
+  "file": "img/hands-07.jpg",
+  "pin": "https://in.pinterest.com/pin/427279083418526897/",
+  "size": [
+   736,
+   736
+  ],
+  "sha1": "ab922ab1ad2f6a5d62c82d2c29a88a348a4210ab",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "thumbs up, halftone, white border",
+  "tags": "yes approve correct save",
+  "note": "single cutout",
+  "cut": "cut/hands-07.png"
+ },
+ "hands-08": {
+  "category": "hands",
+  "file": "img/hands-08.jpg",
+  "pin": "https://in.pinterest.com/pin/979321881481088589/",
+  "size": [
+   696,
+   505
+  ],
+  "sha1": "f5ec36a0c34bb661b1c2451f10853bc9c24153c4",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "pink hands pointing to centre on white",
+  "tags": "attention focus point",
+  "note": "single cutout"
+ },
+ "retro-01": {
+  "category": "retro",
+  "file": "img/retro-01.jpg",
+  "pin": "https://in.pinterest.com/pin/771100767495154740/",
+  "size": [
+   701,
+   804
+  ],
+  "sha1": "3fbb0cfe66007010dac78e36907a215ed3324fb8",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "hand holding orange rotary phone handset, comic burst",
+  "tags": "call ask prompt telephone",
+  "note": "single cutout"
+ },
+ "retro-02": {
+  "category": "retro",
+  "file": "img/retro-02.jpg",
+  "pin": "https://in.pinterest.com/pin/695032155041957112/",
+  "size": [
+   736,
+   736
+  ],
+  "sha1": "f3001762cd36ad1d0e2f13282e9921d59e88e150",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "black rotary telephone, halftone, white border",
+  "tags": "telephone call ask",
+  "note": "single cutout; gap inside the cord loop stays dark",
+  "cut": "cut/retro-02.png"
+ },
+ "retro-03": {
+  "category": "retro",
+  "file": "img/retro-03.jpg",
+  "pin": "https://in.pinterest.com/pin/874542821428928911/",
+  "size": [
+   736,
+   1308
+  ],
+  "sha1": "478588898a65b2323303ad9336c9c87a372ba837",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "sheet: TV, globe, typewriter, wifi, phones, social media logos",
+  "tags": "internet data social",
+  "note": "multi-item sheet: crop before use"
+ },
+ "retro-04": {
+  "category": "retro",
+  "file": "img/retro-04.jpg",
+  "pin": "https://in.pinterest.com/pin/917889967816796108/",
+  "size": [
+   675,
+   1200
+  ],
+  "sha1": "1851b3374a3190d6bab597f88c7c004ef5bb06a5",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "small black rotary telephone with white edge",
+  "tags": "telephone",
+  "note": "single cutout"
+ },
+ "retro-05": {
+  "category": "retro",
+  "file": "img/retro-05.jpg",
+  "pin": "https://in.pinterest.com/pin/15340454972046608/",
+  "size": [
+   596,
+   728
+  ],
+  "sha1": "736d93be9f91c185e487455805c7f21e7322e811",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "silver Motorola flip phone with empty screen",
+  "tags": "mobile screen chat frame",
+  "note": "has holes or inner areas the cut command will not clear"
+ },
+ "retro-06": {
+  "category": "retro",
+  "file": "img/retro-06.jpg",
+  "pin": "https://in.pinterest.com/pin/1149192029943798576/",
+  "size": [
+   736,
+   1308
+  ],
+  "sha1": "4afb792da3772be115c90dfaeb9f9416b822d108",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "sheet: cat, globe, typewriter, TV, newspaper scraps, wifi",
+  "tags": "data text internet",
+  "note": "multi-item sheet: crop before use"
+ },
+ "retro-07": {
+  "category": "retro",
+  "file": "img/retro-07.jpg",
+  "pin": "https://in.pinterest.com/pin/1059542249852761495/",
+  "size": [
+   736,
+   1308
+  ],
+  "sha1": "62ebe7bd86f5f900e22024934ef8bb6c70c768e1",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "sheet: old computer, wifi symbol, telephones, wooden TV",
+  "tags": "computer machine model tech",
+  "note": "multi-item sheet: crop before use"
+ },
+ "retro-08": {
+  "category": "retro",
+  "file": "img/retro-08.jpg",
+  "pin": "https://in.pinterest.com/pin/357121445475562134/",
+  "size": [
+   736,
+   1040
+  ],
+  "sha1": "72a31f72e2c00b3d755da0f3590deb6b0c0fb2a1",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "sheet of many phones from antique to smartphone",
+  "tags": "timeline history progress",
+  "note": "multi-item sheet: crop before use"
+ },
+ "paper-01": {
+  "category": "paper",
+  "file": "img/paper-01.jpg",
+  "pin": "https://in.pinterest.com/pin/727331408585644508/",
+  "size": [
+   500,
+   889
+  ],
+  "sha1": "5da0fb4d7e3ce2ce4ed4d5596d661a52159da640",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "white sheet with torn right edge",
+  "tags": "note background card",
+  "note": "single cutout"
+ },
+ "paper-02": {
+  "category": "paper",
+  "file": "img/paper-02.jpg",
+  "pin": "https://in.pinterest.com/pin/949485533958950994/",
+  "size": [
+   736,
+   736
+  ],
+  "sha1": "64cb81ce2a640b9ab42a455dc7b885fd31c20af9",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "brown torn kraft strip",
+  "tags": "label strip",
+  "note": "single cutout"
+ },
+ "paper-03": {
+  "category": "paper",
+  "file": "img/paper-03.jpg",
+  "pin": "https://in.pinterest.com/pin/1143914374142795607/",
+  "size": [
+   735,
+   910
+  ],
+  "sha1": "c661ff930a59931461944401607dc26664a8872b",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "torn hole showing blue sky with clouds",
+  "tags": "sky reveal window",
+  "note": "single cutout"
+ },
+ "paper-04": {
+  "category": "paper",
+  "file": "img/paper-04.jpg",
+  "pin": "https://in.pinterest.com/pin/792070653247779466/",
+  "size": [
+   735,
+   951
+  ],
+  "sha1": "6d0fc5c61dca178c8f967663cc8d79627f8ed699",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "torn newspaper wedge with large words",
+  "tags": "text training data news",
+  "note": "single cutout",
+  "cut": "cut/paper-04.png"
+ },
+ "paper-05": {
+  "category": "paper",
+  "file": "img/paper-05.jpg",
+  "pin": "https://in.pinterest.com/pin/848787861065366985/",
+  "size": [
+   736,
+   281
+  ],
+  "sha1": "3f0a78936e598b2314ac256b460334fb356d67f1",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "long cream torn strip",
+  "tags": "label strip headline",
+  "note": "single cutout"
+ },
+ "paper-06": {
+  "category": "paper",
+  "file": "img/paper-06.jpg",
+  "pin": "https://in.pinterest.com/pin/583638433005572027/",
+  "size": [
+   609,
+   1000
+  ],
+  "sha1": "41dd77e4cb5df40394307893a6c02f253b45d23a",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "old dictionary page scrap, torn",
+  "tags": "text book training data",
+  "note": "single cutout",
+  "cut": "cut/paper-06.png"
+ },
+ "paper-07": {
+  "category": "paper",
+  "file": "img/paper-07.jpg",
+  "pin": "https://in.pinterest.com/pin/640848222024866443/",
+  "size": [
+   420,
+   594
+  ],
+  "sha1": "516e34c3aa539fb2194a61755f32c95dddb007ac",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "newspaper collage frame with torn blank centre",
+  "tags": "frame border",
+  "note": "has holes or inner areas the cut command will not clear"
+ },
+ "paper-08": {
+  "category": "paper",
+  "file": "img/paper-08.jpg",
+  "pin": "https://in.pinterest.com/pin/747316131953289823/",
+  "size": [
+   640,
+   640
+  ],
+  "sha1": "101b29e24341aefd3834f4765a7db8ee28618c47",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "vertical torn white edge",
+  "tags": "divider edge",
+  "note": "single cutout"
+ },
+ "bubble-01": {
+  "category": "bubble",
+  "file": "img/bubble-01.jpg",
+  "pin": "https://in.pinterest.com/pin/1133429431348650462/",
+  "size": [
+   736,
+   589
+  ],
+  "sha1": "0b5dd8343e4d6132cc0dd63264b1a07d4145f437",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "kraft comic speech bubble, cream centre, halftone shadow",
+  "tags": "speech say",
+  "note": "single cutout"
+ },
+ "bubble-02": {
+  "category": "bubble",
+  "file": "img/bubble-02.jpg",
+  "pin": "https://in.pinterest.com/pin/1131248000201793273/",
+  "size": [
+   735,
+   734
+  ],
+  "sha1": "6de4834cd1f1f705ade5cbe48c0d9d97666f60d4",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "white paper polygon speech bubble, black outline",
+  "tags": "speech say",
+  "note": "single cutout"
+ },
+ "bubble-03": {
+  "category": "bubble",
+  "file": "img/bubble-03.jpg",
+  "pin": "https://in.pinterest.com/pin/380483868544344634/",
+  "size": [
+   736,
+   736
+  ],
+  "sha1": "4675e49e8173c6c6ace0ca8ebf67c14245fb2b73",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "black halftone oval speech bubble",
+  "tags": "speech say dark",
+  "note": "single cutout"
+ },
+ "bubble-04": {
+  "category": "bubble",
+  "file": "img/bubble-04.jpg",
+  "pin": "https://in.pinterest.com/pin/773563673548375501/",
+  "size": [
+   736,
+   736
+  ],
+  "sha1": "964f18a1bbb400693f274b6c68d5152d7e39dc2c",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "pink felt rounded speech bubble",
+  "tags": "chat message reply",
+  "note": "single cutout"
+ },
+ "bubble-05": {
+  "category": "bubble",
+  "file": "img/bubble-05.jpg",
+  "pin": "https://in.pinterest.com/pin/275775177179599147/",
+  "size": [
+   519,
+   378
+  ],
+  "sha1": "aee8a255017c00685a67462b5fed8afe6446b4f8",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "large white paper polygon speech bubble, outline",
+  "tags": "speech say big",
+  "note": "single cutout",
+  "cut": "cut/bubble-05.png"
+ },
+ "bubble-06": {
+  "category": "bubble",
+  "file": "img/bubble-06.jpg",
+  "pin": "https://in.pinterest.com/pin/773563673548375529/",
+  "size": [
+   736,
+   736
+  ],
+  "sha1": "fc40cb34608d2625cbb0d792928f60f789d046c5",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "white felt rounded speech bubble",
+  "tags": "chat message reply",
+  "note": "single cutout"
+ },
+ "bubble-07": {
+  "category": "bubble",
+  "file": "img/bubble-07.jpg",
+  "pin": "https://in.pinterest.com/pin/524880531591772067/",
+  "size": [
+   350,
+   272
+  ],
+  "sha1": "6e4181e97c7349802273f93b2b88c36e4744331f",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "cream torn paper oval speech bubble",
+  "tags": "speech say torn",
+  "note": "single cutout"
+ },
+ "bubble-08": {
+  "category": "bubble",
+  "file": "img/bubble-08.jpg",
+  "pin": "https://in.pinterest.com/pin/773563673548375464/",
+  "size": [
+   736,
+   736
+  ],
+  "sha1": "0221a1d6304894fbd61ff10cfff6245474096451",
+  "added": "2026-12-18",
+  "rights": "unknown (Pinterest)",
+  "desc": "yellow felt rounded speech bubble",
+  "tags": "chat message reply",
+  "note": "single cutout"
+ }
+}

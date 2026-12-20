@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- BOLD COLOURS + BIG NUMBERS, 1080x1350. Spec: carousel/knowledge/style-social.md -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden}
+.a{position:absolute}
+.t{overflow-wrap:break-word;white-space:pre-line}
+#stage{font-family:Inter}
+.num{font:400 420px/.9 'Archivo Black';letter-spacing:-.05em}
+.h{font:400 104px/1.04 'Archivo Black';text-transform:uppercase;letter-spacing:-.02em}
+.s{font:600 42px/1.45 Inter;margin-top:34px}
+.f{font:800 30px Inter;top:1262px}
+</style></head><body><div id="stage"></div>
+<script>
+window.__ready = false;
+(() => {
+const S = __SLIDE_JSON__, P = __PLAN_JSON__, A = __ASSETS__;
+const stage = document.getElementById('stage');
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const add = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); const n = t.content.firstChild; stage.appendChild(n); return n; };
+const items = S.items || [];
+const list = (cls) => items.map((x, i) => `<div class="${cls}" data-n="${i + 1}">${esc(x)}</div>`).join('');
+const n2 = String(S.index).padStart(2, '0'), total = P.total, last = S.index === total;
+/* shrink every [data-fit] box until its content fits its height and width */
+function fit(){
+  document.querySelectorAll('[data-fit]').forEach(box => {
+    const els = [box, ...box.querySelectorAll('*')];
+    const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
+    let k = 1;
+    while ((box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) && k > .45) {
+      k -= .03; els.forEach((e, i) => e.style.fontSize = base[i] * k + 'px');
+    }
+  });
+}
+const PAL = P.palette || [['#ff4b1f','#fff6e8'],['#1438ff','#ffe94d'],['#ffe94d','#16130f'],['#0d8a5f','#fff6e8'],['#ff7ac3','#2a0d1f']];
+const [bg, fg] = PAL[(S.index - 1) % PAL.length];
+stage.style.background = bg; stage.style.color = fg;
+const num = S.number ?? '';
+if (num !== '') add(`<div class="a num" data-fit style="left:70px;top:70px;width:940px;height:400px;white-space:nowrap">${esc(num)}</div>`);
+const top = num !== '' ? 520 : 150;
+add(`<div class="a" data-fit style="left:80px;top:${top}px;width:920px;height:${1200 - top}px"><div class="t h">${esc(S.headline)}</div>${S.subtitle ? `<div class="t s">${esc(S.subtitle)}</div>` : ''}</div>`);
+add(`<div class="a f" style="left:80px">${esc(P.handle)}</div>`);
+add(`<div class="a f" style="right:80px">${last ? 'SAVE THIS' : 'SWIPE →'}</div>`);
+
+document.fonts.ready.then(() => { fit(); window.__ready = true; });
+})();
+</script></body></html>

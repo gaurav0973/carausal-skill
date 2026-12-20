@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Carousel Styles</title>
+<style>
+ :root{--bg:#f6f4ef;--fg:#1c1b19;--mut:#6b675f;--card:#fff;--line:#e3dfd6}
+ @media (prefers-color-scheme:dark){:root{--bg:#141412;--fg:#f1efe9;--mut:#a39f96;--card:#1e1d1a;--line:#2f2d29}}
+ *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,system-ui,sans-serif}
+ main{max-width:1180px;margin:0 auto;padding:40px 16px 80px}
+ h1{font-size:34px;margin:0 0 4px} .lede{color:var(--mut);margin:0 0 32px}
+ .style{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 24px}
+ .style header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+ .style h2{font-size:22px;margin:0;flex:1} code{color:var(--mut)}
+ .n{width:36px;height:36px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-weight:700}
+ img{display:block;width:100%;height:auto;border-radius:8px} .ex{margin-top:10px}
+ .meta{color:var(--mut);font-size:14px}
+ h3{margin:40px 0 6px;font-size:24px} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+ figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+ figcaption{font-size:13px;color:var(--mut);margin-top:8px} .ph{aspect-ratio:4/5;background:var(--line);border-radius:8px}
+</style></head><body><main>
+<h1>Pick a style</h1>
+<p class="lede">Tell Claude the number. Every style works free ($0, built on your computer) or paid (AI images).</p>
+
+  <article class="style">
+    <header><span class="n">1</span><h2>Midnight Bioluminescent</h2><code>midnight</code></header>
+    <img class="sheet" src="assets/styles/midnight.jpg" alt="Midnight Bioluminescent style sheet" loading="lazy">
+    <img class="ex" src="assets/styles/examples/midnight.jpg" alt="example carousel" loading="lazy">
+    <p>Void-black meadow lit from inside by a teal glow; every card, chart and caption is frosted glass; thin serif headline with one word in a glass capsule.</p>
+    <p class="meta"><b>Best for:</b> tech, AI, finance, data-heavy explainers, premium brands<br>
+       <b>Free ($0) images:</b> painted locally in code (carousel_localbg.py) — no photos needed<br>
+       <b>Paid:</b> AI images painted from this sheet (+ your logo)</p>
+  </article>
+  <article class="style">
+    <header><span class="n">2</span><h2>Archival Swiss Poster</h2><code>archival</code></header>
+    <img class="sheet" src="assets/styles/archival.jpg" alt="Archival Swiss Poster style sheet" loading="lazy">
+    <img class="ex" src="assets/styles/examples/archival.jpg" alt="example carousel" loading="lazy">
+    <p>Bone paper, a brick-red block and one hard seam; one huge lowercase word clipped at both edges crossing into a sun-bleached photograph; metadata bands top and bottom.</p>
+    <p class="meta"><b>Best for:</b> history, architecture, design, sport, editorial/news<br>
+       <b>Free ($0) images:</b> one freely-licensed Wikimedia photo per slide (fetch_photos.py), credited<br>
+       <b>Paid:</b> AI images painted from this sheet (+ your logo)</p>
+  </article>
+  <article class="style">
+    <header><span class="n">3</span><h2>Chalk-on-Ground Editorial</h2><code>chalk</code></header>
+    <img class="sheet" src="assets/styles/chalk.jpg" alt="Chalk-on-Ground Editorial style sheet" loading="lazy">
+    <img class="ex" src="assets/styles/examples/chalk.jpg" alt="example carousel" loading="lazy">
+    <p>Overhead lawn photo with hand-drawn chalk capitals lying on the grass, one yellow-outline accent word, heavy vignette, &#x27;FROM A Creator FOR A Creator&#x27; footer lockup.</p>
+    <p class="meta"><b>Best for:</b> creators, coaches, sport, outdoors, motivation, landscaping<br>
+       <b>Free ($0) images:</b> top-down lawn photos from Wikimedia (search by grass species), credited<br>
+       <b>Paid:</b> AI images painted from this sheet (+ your logo)</p>
+  </article>
+  <article class="style">
+    <header><span class="n">4</span><h2>Papercut Collage</h2><code>papercut</code></header>
+    <img class="sheet" src="assets/styles/papercut.jpg" alt="Papercut Collage style sheet" loading="lazy">
+    <img class="ex" src="assets/styles/examples/papercut.jpg" alt="example carousel" loading="lazy">
+    <p>Pinterest-style scrapbook: crumpled and grid paper, torn scraps, tape, clips, speech bubbles, stars and black-and-white photo cutouts with white borders.</p>
+    <p class="meta"><b>Best for:</b> AI, tech explainers, education, creators, small business<br>
+       <b>Free ($0) images:</b> paper and props drawn in code; photo cutouts from your own or freely-licensed pictures<br>
+       <b>Paid:</b> AI images painted from this sheet (+ your logo)</p>
+  </article>
+  <article class="style">
+    <header><span class="n">5</span><h2>Scrapbook Diary</h2><code>scrapbook</code></header>
+    <img class="sheet" src="assets/styles/scrapbook.jpg" alt="Scrapbook Diary style sheet" loading="lazy">
+    <img class="ex" src="assets/styles/examples/scrapbook.jpg" alt="example carousel" loading="lazy">
+    <p>Creator-diary scrapbook: cream and grid paper or your own photos, heavy lowercase headlines mixed with marker handwriting, pink stars and hand-drawn doodles, taped prints and an open notebook.</p>
+    <p class="meta"><b>Best for:</b> creators, coaches, AI tips, lifestyle, small business<br>
+       <b>Free ($0) images:</b> your own photos or the picture library in assets/scrapbook/library; doodles drawn in code<br>
+       <b>Paid:</b> AI images painted from this sheet (+ your logo)</p>
+  </article>
+  <article class="style">
+    <header><span class="n">6</span><h2>Halftone Cutout</h2><code>halftone</code></header>
+    <img class="sheet" src="assets/styles/halftone.jpg" alt="Halftone Cutout style sheet" loading="lazy">
+    <img class="ex" src="assets/styles/examples/halftone.jpg" alt="example carousel" loading="lazy">
+    <p>Zine collage: dotted black-and-white cutouts with white borders, newspaper scraps, neon yellow and pink grounds, tall condensed headlines on black and white strips.</p>
+    <p class="meta"><b>Best for:</b> AI, tech explainers, media, marketing, creators<br>
+       <b>Free ($0) images:</b> cutouts from the library in assets/papercut/library, or new ones from the source you pick<br>
+       <b>Paid:</b> AI images painted from this sheet (+ your logo)</p>
+  </article>
+  <article class="style">
+    <header><span class="n">7</span><h2>Editorial Magazine</h2><code>editorial</code></header>
+    <img class="sheet" src="assets/styles/editorial.jpg" alt="Editorial Magazine style sheet" loading="lazy">
+    <img class="ex" src="assets/styles/examples/editorial.jpg" alt="example carousel" loading="lazy">
+    <p>Cream paper, big serif headline, italic standfirst, ruled masthead and folio, one photo per slide if wanted.</p>
+    <p class="meta"><b>Best for:</b> brand stories, opinion, fashion, culture, premium brands<br>
+       <b>Free ($0) images:</b> optional photo (assets.photo)<br>
+       <b>Paid:</b> AI images painted from this sheet (+ your logo)</p>
+  </article>
+  <article class="style">
+    <header><span class="n">8</span><h2>Story Path</h2><code>story</code></header>
+    <img class="sheet" src="assets/styles/story.jpg" alt="Story Path style sheet" loading="lazy">
+    <img class="ex" src="assets/styles/examples/story.jpg" alt="example carousel" loading="lazy">
+    <p>Deep navy or a shaded photo, numbered parts, one gold path that runs across the whole set and fills as you swipe.</p>
+    <p class="meta"><b>Best for:</b> founder stories, journeys, case studies, lessons<br>
+       <b>Free ($0) images:</b> optional photo (assets.photo)<br>
+       <b>Paid:</b> AI images painted from this sheet (+ your logo)</p>
+  </article>
+  <article class="style">
+    <header><span class="n">9</span><h2>Notes App</h2><code>notes</code></header>
+    <img class="sheet" src="assets/styles/notes.jpg" alt="Notes App style sheet" loading="lazy">
+    <img class="ex" src="assets/styles/examples/notes.jpg" alt="example carousel" loading="lazy">
+    <p>Looks like a phone note: yellow back button, date line, bold title, checklist circles, one highlighted word.</p>
+    <p class="meta"><b>Best for:</b> tips, checklists, creators, education<br>
+       <b>Free ($0) images:</b> none needed<br>
+       <b>Paid:</b> AI images painted from this sheet (+ your logo)</p>
+  </article>
+  <article class="style">
+    <header><span class="n">10</span><h2>Microblog</h2><code>microblog</code></header>
+    <img class="sheet" src="assets/styles/microblog.jpg" alt="Microblog style sheet" loading="lazy">
+    <img class="ex" src="assets/styles/examples/microblog.jpg" alt="example carousel" loading="lazy">
+    <p>One text post per slide on a white card with name, handle and avatar.</p>
+    <p class="meta"><b>Best for:</b> opinions, threads, tech, personal brands<br>
+       <b>Free ($0) images:</b> none needed; optional assets.avatar and assets.photo<br>
+       <b>Paid:</b> AI images painted from this sheet (+ your logo)</p>
+  </article>
+  <article class="style">
+    <header><span class="n">11</span><h2>Photo Dump</h2><code>photodump</code></header>
+    <img class="sheet" src="assets/styles/photodump.jpg" alt="Photo Dump style sheet" loading="lazy">
+    <img class="ex" src="assets/styles/examples/photodump.jpg" alt="example carousel" loading="lazy">
+    <p>Your own photos, full-bleed or as two or three tilted prints, with a handwritten caption.</p>
+    <p class="meta"><b>Best for:</b> travel, events, recaps, behind the scenes<br>
+       <b>Free ($0) images:</b> your own photos (assets.p1, p2, p3)<br>
+       <b>Paid:</b> AI images painted from this sheet (+ your logo)</p>
+  </article>
+  <article class="style">
+    <header><span class="n">12</span><h2>Bold Colours and Big Numbers</h2><code>bold</code></header>
+    <img class="sheet" src="assets/styles/bold.jpg" alt="Bold Colours and Big Numbers style sheet" loading="lazy">
+    <img class="ex" src="assets/styles/examples/bold.jpg" alt="example carousel" loading="lazy">
+    <p>A different loud solid colour on each slide, a huge number and a heavy uppercase headline.</p>
+    <p class="meta"><b>Best for:</b> listicles, how-tos, stats, marketing<br>
+       <b>Free ($0) images:</b> none needed<br>
+       <b>Paid:</b> AI images painted from this sheet (+ your logo)</p>
+  </article>
+<h3>Using your own photos?</h3>
+<p class="lede">Claude matches each photo to one of these layouts automatically.</p>
+<div class="grid"><figure><img src="assets/own-images/previews/orbit.jpg" alt="Behind-the-subject + orbit text" loading="lazy"><figcaption><b>Behind-the-subject + orbit text</b><br>one person/object centred, head in the upper-middle</figcaption></figure><figure><img src="assets/own-images/previews/punch.jpg" alt="Caps + script punch" loading="lazy"><figcaption><b>Caps + script punch</b><br>subject low in frame, calm top 40%</figcaption></figure><figure><img src="assets/own-images/previews/editorial.jpg" alt="Editorial serif" loading="lazy"><figcaption><b>Editorial serif</b><br>subject to one side, calm wall/space on the other; great with no person (a roof, a room)</figcaption></figure><figure><img src="assets/own-images/previews/scatter.jpg" alt="Scattered serif" loading="lazy"><figcaption><b>Scattered serif</b><br>subject centred with open space both sides, or open sky</figcaption></figure><figure><img src="assets/own-images/previews/cascade.jpg" alt="Cascading serif" loading="lazy"><figcaption><b>Cascading serif</b><br>subject in motion or looking across the frame, clear diagonal</figcaption></figure></div>
+</main></body></html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<!--
+  PAPERCUT COLLAGE — 1080x1350. Spec: carousel/knowledge/style-papercut.md
+  Paper, tape, clips, bubbles and stars are drawn in code; photo cutouts come from subject_file.
+  Per slide: layout (hook|tokens|attention|predict|training|verify), paper (lilac|grid|cream|kraft|pink),
+  title[] (lines), subtitle, note, source, plus the layout's own fields.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=Jersey+15&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1350px;overflow:hidden}
+  .stage{position:relative;width:1080px;height:1350px;overflow:hidden;color:#1d1b19;font-family:'DM Sans',sans-serif}
+  .abs{position:absolute}
+  .paper{position:absolute;inset:0}
+  .wrinkle{position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none;z-index:1}
+  .lilac{background:#b99be6}.cream{background:#f3eddd}.kraft{background:#c9a677}.pink{background:#f5a9c0}
+  .grid{background:#f7f3e6;background-image:linear-gradient(#9fc0dd 2px,transparent 2px),linear-gradient(90deg,#9fc0dd 2px,transparent 2px);background-size:54px 54px}
+  .layer{position:absolute;inset:0;z-index:2}
+  .shadow{filter:drop-shadow(5px 9px 7px rgba(30,20,10,.28))}
+  .scrap{position:absolute;background:#fbf8ef;padding:30px 36px}
+  .pix{font-family:'Jersey 15',monospace;line-height:.9}
+  .type{font-family:'Special Elite',monospace}
+  .hand{font-family:'Caveat',cursive;font-weight:700}
+  .ransom{display:flex;justify-content:center;gap:8px;white-space:nowrap}
+  .ransom span{display:inline-block;font-family:'Archivo Black',sans-serif;line-height:1;padding:8px 14px 12px}
+  .word{display:flex;justify-content:center;gap:22px;margin-bottom:14px}
+  .tape{position:absolute;width:170px;height:48px;background:rgba(240,222,160,.82);z-index:3}
+  .star{position:absolute;z-index:3}
+  .foot{position:absolute;left:52px;right:52px;bottom:34px;z-index:6;display:flex;justify-content:space-between;align-items:center;font:700 24px 'DM Sans'}
+  .foot span{background:#fbf8ef;padding:8px 16px}
+  .src{position:absolute;left:52px;bottom:92px;z-index:6;font:500 21px 'DM Sans';background:#fbf8ef;padding:5px 14px;max-width:976px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script>
+(() => {
+const S = __SLIDE_JSON__, P = __PLAN_JSON__, SUBJECT = "__SUBJECT__";
+let seed = (S.index || 1) * 97;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stage = document.getElementById('stage');
+const add = (html, parent) => { const t = document.createElement('template'); t.innerHTML = html.trim(); const n = t.content.firstChild; (parent || layer).appendChild(n); return n; };
+
+// torn-edge polygon
+function torn(j){
+  const pts=[], n=18;
+  for(let i=0;i<=n;i++) pts.push(`${i/n*100}% ${rnd()*j}px`);
+  for(let i=1;i<=n;i++) pts.push(`calc(100% - ${rnd()*j}px) ${i/n*100}%`);
+  for(let i=n-1;i>=0;i--) pts.push(`${i/n*100}% calc(100% - ${rnd()*j}px)`);
+  for(let i=n-1;i>0;i--) pts.push(`${rnd()*j}px ${i/n*100}%`);
+  return `polygon(${pts.join(',')})`;
+}
+function scrap(inner,x,y,w,rot,bg,parent){
+  const wrap = add(`<div class="abs shadow" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg)"></div>`,parent);
+  const s = add(`<div class="scrap" style="position:relative;background:${bg||'#fbf8ef'}">${inner}</div>`,wrap);
+  s.style.clipPath = torn(9); return wrap;
+}
+function ransom(lines,y,size){
+  const cols=[['#fbf8ef','#1d1b19'],['#1d1b19','#fbf8ef'],['#e8365d','#fbf8ef'],['#f6d54a','#1d1b19']];
+  const box = add(`<div class="abs shadow" style="left:40px;width:1000px;top:${y}px"></div>`);
+  lines.forEach((line,li)=>{
+    const row = add(`<div class="ransom word"></div>`,box);
+    line.split(' ').forEach((w,wi)=>{
+      const c = cols[(li+wi)%cols.length];
+      add(`<span style="font-size:${size}px;background:${c[0]};color:${c[1]};transform:rotate(${(rnd()-.5)*5}deg)">${w}</span>`,row);
+    });
+    let k=1; while(row.scrollWidth>1000 && k>.4){k-=.03;[...row.children].forEach(e=>e.style.fontSize=size*k+'px');}
+  });
+}
+const tape=(x,y,r)=>add(`<div class="tape" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"></div>`);
+const star=(x,y,s,c)=>add(`<svg class="star shadow" style="left:${x}px;top:${y}px" width="${s}" height="${s}" viewBox="0 0 100 100"><path d="M50 2 L61 36 L98 37 L68 59 L79 95 L50 73 L21 95 L32 59 L2 37 L39 36Z" fill="${c}" stroke="#fbf8ef" stroke-width="6"/></svg>`);
+function photo(x,y,w){ if(!SUBJECT) return;
+  add(`<img class="abs" src="${SUBJECT}" style="left:${x}px;top:${y}px;width:${w}px;filter:drop-shadow(8px 0 0 #fbf8ef) drop-shadow(-8px 0 0 #fbf8ef) drop-shadow(0 -8px 0 #fbf8ef) drop-shadow(6px 10px 9px rgba(0,0,0,.35))">`);
+}
+function clip(x,y){ add(`<svg class="abs shadow" style="left:${x}px;top:${y}px;z-index:4" width="90" height="120" viewBox="0 0 90 120"><circle cx="45" cy="28" r="22" fill="none" stroke="#c98fb0" stroke-width="10"/><path d="M14 58 H76 L86 112 H4Z" fill="#dca6c4"/></svg>`); }
+
+/* paper */
+const paper = add(`<div class="paper ${S.paper||'cream'}"></div>`,stage);
+const crumple = {lilac:1,pink:1,kraft:1}[S.paper];
+add(`<svg class="wrinkle" width="1080" height="1350" style="opacity:${crumple?.55:.22}"><filter id="f" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${crumple?.006:.02}" numOctaves="5" seed="${S.index}"/><feDiffuseLighting surfaceScale="${crumple?7:3}" diffuseConstant="1.18" lighting-color="#fff"><feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting></filter><rect width="1080" height="1350" filter="url(#f)"/></svg>`,stage);
+const layer = add(`<div class="layer"></div>`,stage);
+
+const L = {
+  hook(){
+    ransom(S.title,70,108);
+    add(`<svg class="abs shadow" style="left:120px;top:470px" width="840" height="400" viewBox="0 0 840 400"><path d="M110 40 L420 8 L720 34 L825 150 L800 270 L640 345 L430 360 L385 398 L355 355 L150 330 L22 230 L30 120Z" fill="#f6f1e4" stroke="#555" stroke-width="4" stroke-linejoin="round"/></svg>`);
+    add(`<div class="abs hand" style="left:180px;top:525px;width:720px;text-align:center;font-size:68px;line-height:1.05">${S.bubble}</div>`);
+    add(`<div class="abs type" style="left:190px;top:712px;width:720px;text-align:center;white-space:nowrap;font-size:30px">${S.subtitle}</div>`);
+    photo(150,848,780);
+    star(930,430,100,'#f6d54a'); star(40,860,80,'#7fc24a'); star(960,790,64,'#7fc24a');
+    add(`<div class="abs shadow pix" style="right:50px;top:1110px;z-index:5;background:#e8365d;color:#fff;font-size:58px;padding:14px 24px;transform:rotate(-6deg)">SWIPE &rarr;</div>`);
+  },
+  tokens(){
+    ransom(S.title,80,100);
+    scrap(`<div style="font-size:36px;line-height:1.35;text-align:center">${S.subtitle}</div>`,90,350,900,-1.2);
+    const cols=['#f6d54a','#f5a9c0','#a9d98a']; let x=110;
+    add(`<div class="abs hand" style="left:110px;top:580px;font-size:52px">one word, three pieces &#9986;</div>`);
+    S.pieces.forEach((p,i)=>{ const w=[220,380,250][i]; scrap(`<div class="pix" style="font-size:112px;text-align:center">${p}</div>`,x,665+(i%2)*26,w,[-4,2,-2][i],cols[i]); x+=w+8; });
+    scrap(`<div class="type" style="text-align:center;font-size:34px;line-height:1.7">*** TOKEN RECEIPT ***<br>1 token &asymp; 4 characters<br>100 tokens &asymp; 75 words<br><span style="font-size:26px">(rule of thumb, English text)</span></div>`,240,895,600,2);
+    tape(455,870,-4); star(930,590,84,'#e8365d'); star(80,980,100,'#7fc24a');
+  },
+  attention(){
+    ransom(S.title,70,100);
+    scrap(`<div style="font-size:35px;line-height:1.35;text-align:center">${S.subtitle}</div>`,90,335,900,1);
+    add(`<div class="abs shadow" style="left:-10px;top:612px;width:1100px;height:12px;background:repeating-linear-gradient(60deg,#b08653 0 8px,#8c6638 8px 14px)"></div>`);
+    [['The',70,130,'#fbf8ef'],['trophy',225,240,'#f6d54a'],['didn’t fit',490,270,'#fbf8ef'],['in the bag',785,240,'#fbf8ef']].forEach((c,i)=>{ scrap(`<div class="type" style="font-size:36px;text-align:center;white-space:nowrap;margin:0 -30px">${c[0]}</div>`,c[1],662,c[2],(i%2?2:-2),c[3]); clip(c[1]+c[2]/2-45,556); });
+    [['because',150,260,'#fbf8ef'],['it',450,150,'#f5a9c0'],['was too big',640,330,'#fbf8ef']].forEach((c,i)=>scrap(`<div class="type" style="font-size:40px;text-align:center;white-space:nowrap;margin:0 -20px">${c[0]}</div>`,c[1],880,c[2],(i%2?-2:2),c[3]));
+    add(`<svg class="abs" style="left:0;top:0;z-index:5" width="1080" height="1350" fill="none" stroke="#e8365d" stroke-width="8" stroke-linecap="round"><path d="M525 868 C 540 790, 430 800, 360 760"/><path d="M360 760 l44 2 M360 760 l24 36"/></svg>`);
+    add(`<div class="abs hand" style="left:150px;top:1035px;width:780px;text-align:center;font-size:54px;line-height:1.05;transform:rotate(-2deg)">${S.note}</div>`);
+    star(950,850,76,'#7fc24a');
+  },
+  predict(){
+    ransom(S.title,75,100);
+    scrap(`<div style="font-size:36px;line-height:1.35;text-align:center">${S.subtitle}</div>`,90,345,900,-1);
+    const s = scrap(`<div style="height:475px"></div>`,110,585,860,1.2);
+    add(`<div class="abs type" style="left:60px;top:45px;font-size:52px">The sky is ___</div>`,s);
+    S.bars.forEach((b,i)=>{ const y=160+i*105, w=Math.max(34,b[1]/71*420), c=['#e8365d','#f6d54a','#9fc0dd'][i];
+      add(`<div class="abs pix" style="left:60px;top:${y}px;font-size:64px">${b[0]}</div>`,s);
+      add(`<div class="abs" style="left:250px;top:${y-2}px;width:${w}px;height:64px;background:${c};clip-path:${torn(8)}"></div>`,s);
+      add(`<div class="abs pix" style="left:${270+w}px;top:${y}px;font-size:64px">${b[1]}%</div>`,s); });
+    add(`<div class="abs hand" style="left:60px;top:440px;font-size:40px">illustrative numbers, not a real model’s</div>`,s);
+    tape(455,568,3); star(935,530,100,'#f6d54a');
+    add(`<div class="abs hand" style="left:100px;top:1145px;width:880px;text-align:center;font-size:52px">${S.note}</div>`);
+  },
+  training(){
+    ransom(S.title,80,100);
+    scrap(`<div style="font-size:36px;line-height:1.4;text-align:center">${S.subtitle}</div>`,90,350,900,1);
+    scrap(`<div class="pix" style="font-size:150px;text-align:center">175B</div><div class="type" style="font-size:32px;text-align:center">GPT-3<br>parameters</div>`,85,650,420,-4);
+    scrap(`<div class="pix" style="font-size:150px;text-align:center">1.3B</div><div class="type" style="font-size:32px;text-align:center">InstructGPT<br>+ human feedback</div>`,575,690,420,4,'#f6d54a');
+    tape(210,635,-8); tape(700,675,7);
+    add(`<div class="abs shadow pix" style="left:700px;top:960px;background:#e8365d;color:#fff;font-size:52px;padding:8px 22px;transform:rotate(-5deg)">PREFERRED!</div>`);
+    scrap(`<div style="font-size:34px;line-height:1.35;text-align:center">${S.note}</div>`,120,1065,840,-1);
+  },
+  verify(){
+    ransom(S.title,70,116);
+    scrap(`<div style="font-size:36px;line-height:1.4;text-align:center">${S.subtitle}</div>`,100,385,880,-1);
+    add(`<div class="abs shadow pix" style="left:235px;top:665px;width:610px;text-align:center;background:#1d1b19;color:#f6d54a;font-size:82px;padding:18px;transform:rotate(-3deg)">SAVE THIS</div>`);
+    scrap(`<div class="hand" style="font-size:46px;text-align:center">${S.note}</div>`,190,815,700,2);
+    photo(230,958,620);
+    star(120,660,110,'#e8365d'); star(880,700,86,'#7fc24a'); star(900,1090,70,'#f6d54a');
+  }
+};
+
+window.__ready = false;
+document.fonts.load("80px 'Jersey 15'").then(()=>Promise.all([
+  document.fonts.load("80px 'Archivo Black'"),document.fonts.load("40px 'Special Elite'"),
+  document.fonts.load("700 40px 'Caveat'"),document.fonts.load("700 36px 'DM Sans'")])).then(()=>document.fonts.ready).then(()=>{
+  L[S.layout]();
+  if(S.source) add(`<div class="src">${S.source}</div>`);
+  add(`<div class="foot"><span>${P.handle}</span><span>${S.index} / ${P.total}</span></div>`);
+  window.__ready = true;
+});
+})();
+</script>
+</body>
+</html>
