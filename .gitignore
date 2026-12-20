@@ -1,0 +1,24 @@
+# secrets: copy .env.example to .env and keep it local
+.env
+.env.*
+!.env.example
+
+# your own carousels and profile stay on your machine
+carousel/profile.json
+carousel/output/*
+!carousel/output/README.txt
+carousel/runs/*
+!carousel/runs/README.txt
+engaging-carousels/
+
+# Python / Node / OS clutter
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Claude Code machine-local settings
+.claude/settings.local.json
